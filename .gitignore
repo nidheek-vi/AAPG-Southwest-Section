@@ -1,0 +1,99 @@
+# Environment variables
+.env
+
+# Local-only docs — PII (people library, test rosters) kept next to docs but out of git
+docs/temp/
+
+# Ad-hoc data exports / scratch dumps kept at repo root but out of git
+/MembershipType.csv
+/articleId_slug.csv
+/gravityforms-export-all.json
+
+# Wordpress - ignore core, configuration, examples, uploads and logs.
+# https://github.com/github/gitignore/blob/main/WordPress.gitignore
+
+# Core
+#
+# Note: if you want to stage/commit WP core files
+# you can delete this whole section/until Configuration.
+/wp-admin/
+/wp-content/index.php
+/wp-content/languages
+/wp-includes/
+/index.php
+/license.txt
+/readme.html
+/wp-*.php
+/xmlrpc.php
+
+# Configuration
+wp-config.php
+
+# Example themes
+/wp-content/themes/twenty*/
+
+# Example plugin
+/wp-content/plugins/hello.php
+
+/wp-content/litespeed/
+/wp-content/wflogs/
+
+# Uploads
+/wp-content/cache/
+/wp-content/*-cache.php
+/wp-content/languages/
+/wp-content/uploads/
+/wp-content/upgrade/
+/wp-content/plugins/
+!/wp-content/plugins/vivansh-media-manager/
+!/wp-content/plugins/aapg-media-manager/
+wp-content/mu-plugins/
+
+# Node/build files
+node_modules/
+
+# Log files
+*.log
+
+# htaccess
+/.htaccess
+
+.sql
+*.sql.gz
+
+# Yarn lock
+yarn.lock
+package-lock.json
+
+php.ini
+
+/temp
+docs/temp/
+.DS_Store
+
+
+data-migration/DNNImages
+data-migration/output
+data-migration/input
+data-migration/processed-img
+data-migration/logs
+data-migration/danger/*.csv
+data-migration/urls-redirect
+
+sql-dump/
+db_data/
+
+
+pnpm-lock.yaml
+wp-content/autoptimize_404_handler.php
+vendor/
+
+note.md
+
+*.crt
+*.key
+metadata-AAPG.xml
+metadata-AAPG-dev.xml
+
+#google exported data from search console
+google/*

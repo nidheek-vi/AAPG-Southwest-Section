@@ -1,0 +1,90 @@
+@font-face {
+    font-family: 'Work Sans';
+    src: url('../fonts/work-sans/WorkSans-Light.woff2') format('woff2'),
+        url('../fonts/work-sans/WorkSans-Light.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Work Sans';
+    src: url('../fonts/work-sans/WorkSans-Regular.woff2') format('woff2'),
+        url('../fonts/work-sans/WorkSans-Regular.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Work Sans';
+    src: url('../fonts/work-sans/WorkSans-Medium.woff2') format('woff2'),
+        url('../fonts/work-sans/WorkSans-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Work Sans';
+    src: url('../fonts/work-sans/WorkSans-SemiBold.woff2') format('woff2'),
+        url('../fonts/work-sans/WorkSans-SemiBold.woff') format('woff');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Work Sans';
+    src: url('../fonts/work-sans/WorkSans-Bold.woff2') format('woff2'),
+        url('../fonts/work-sans/WorkSans-Bold.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Proxima Nova';
+    src: url('../fonts/proxima-nova/ProximaNovaLightRegular.woff2') format('woff2'),
+        url('../fonts/proxima-nova/ProximaNovaLightRegular.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Proxima Nova';
+    src: url('../fonts/proxima-nova/ProximaNovaRegular.woff2') format('woff2'),
+        url('../fonts/proxima-nova/ProximaNovaRegular.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Proxima Nova';
+    src: url('../fonts/proxima-nova/ProximaNovaMediumRegular.woff2') format('woff2'),
+        url('../fonts/proxima-nova/ProximaNovaMediumRegular.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Proxima Nova';
+    src: url('../fonts/proxima-nova/ProximaNovaSemiboldRegular.woff2') format('woff2'),
+        url('../fonts/proxima-nova/ProximaNovaSemiboldRegular.woff') format('woff');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Proxima Nova';
+    src: url('../fonts/proxima-nova/ProximaNovaBold.woff2') format('woff2'),
+        url('../fonts/proxima-nova/ProximaNovaBold.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Proxima Nova';
+    src: url('../fonts/proxima-nova/ProximaNovaBlackRegular.woff2') format('woff2'),
+        url('../fonts/proxima-nova/ProximaNovaBlackRegular.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}

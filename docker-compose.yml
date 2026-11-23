@@ -1,0 +1,11 @@
+services:
+  wordpress:
+    build: .
+    container_name: aapg_southwest_section
+    restart: always
+    ports:
+      - "8095:80"
+    env_file: .env
+    volumes:
+      - ./wp-content:/var/www/html/wp-content
+      - ./docker/uploads.ini:/usr/local/etc/php/conf.d/custom.ini:ro
