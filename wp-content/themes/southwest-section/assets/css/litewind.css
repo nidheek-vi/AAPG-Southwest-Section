@@ -50,7 +50,7 @@
     --color-blue-400: rgb(0 106 169);
     --color-blue-500: rgb(0 62 114);
     --color-blue-600: rgb(0 20 61);
-    --color-blue-700: oklch(48.8% 0.243 264.376);
+    --color-blue-700: rgb(19, 37, 75);
     --color-blue-800: oklch(42.4% 0.199 265.638);
     --color-blue-900: oklch(37.9% 0.146 265.522);
     --color-indigo-50: oklch(96.2% 0.018 272.314);
@@ -10289,6 +10289,13 @@
     &:hover {
       @media (hover: hover) {
         color: var(--color-white);
+      }
+    }
+  }
+  .hover\:text-red-700 {
+    &:hover {
+      @media (hover: hover) {
+        color: var(--color-red-700);
       }
     }
   }

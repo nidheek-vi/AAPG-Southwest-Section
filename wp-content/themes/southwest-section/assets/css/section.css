@@ -27,7 +27,7 @@
 	 pointer-events: none;
 }
 .kicker {
-  color: var(--color-green-500);
+  color: var(--color-red-700);
   font-size: 1rem;
   text-transform: uppercase;
   line-height: 1.25;
@@ -35,6 +35,12 @@
   @media (max-width: 768px) {
       font-size: 1rem;
   }
+}
+.kicker:before {
+    content: "";
+    background: var(--color-red-700);
+    width: 27px;
+    height: 2px;
 }
 
 section.section{

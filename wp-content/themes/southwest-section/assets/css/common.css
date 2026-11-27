@@ -64,9 +64,9 @@
   border-color: white;
 }
 .btn.btn-secondary{
-  background-color: var(--color-blue-600);
+  background-color: var(--color-blue-700);
   color: white;
-  border-color: var(--color-blue-600);
+  border-color: var(--color-blue-700);
 }
 .btn.btn-secondary:hover{
   background-color: var(--color-blue-500);
