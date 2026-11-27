@@ -21,7 +21,7 @@
 	 left: 0;
 	 right: 0;
 	 bottom: 0;
-	 background: linear-gradient(to top right, rgba(2, 44, 80, 0.999) 0%, rgba(2, 44, 80, 0.887) 20%, rgba(2, 44, 80, 0.64) 40%, rgba(2, 44, 80, 0.32) 100%, rgba(2, 44, 80, 0.005) 100%, rgba(2, 44, 80, 0) 100%);
+	 background: radial-gradient(80% 85% at 10% 0%, rgba(249, 0, 0, 0.55) 0%, rgba(100, 0, 0, 0) 40%), radial-gradient(50% 55% at 92% 5%, rgba(0, 106, 169, 0.6) 0%, rgba(0, 106, 169, 0) 65%), radial-gradient(55% 55% at 70% 105%, rgba(177, 0, 0, 0.55) 0%, rgba(177, 0, 0, 0) 65%), linear-gradient(160deg, rgb(0, 20, 61) 0%, rgb(19, 37, 75) 55%, rgb(0, 20, 61) 100%);
 	 mix-blend-mode: multiply;
 	 z-index: 1;
 	 pointer-events: none;

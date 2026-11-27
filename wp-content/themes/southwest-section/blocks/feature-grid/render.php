@@ -25,7 +25,7 @@ $section_style = !empty($bg_color) ? 'style="background-color: ' . esc_attr($bg_
 
 <section class="section hero-feature-grid" <?php echo $section_style; ?>>
     <div class="container">
-        <div class="flex items-center flex-col gap-8 lg:gap-16 <?php echo esc_attr($row_layout ? '' : 'lg:flex-row'); ?>">
+        <div class="flex flex-col gap-8 lg:gap-16 <?php echo esc_attr($row_layout ? '' : 'lg:flex-row'); ?>">
             <!-- Content Column -->
             <div class="w-full <?php echo esc_attr($row_layout ? '' : 'lg:w-1/2'); ?>">
                 <?php if ($kicker): ?>

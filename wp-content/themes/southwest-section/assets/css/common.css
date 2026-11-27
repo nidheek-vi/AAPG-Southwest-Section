@@ -100,6 +100,26 @@
   padding: 6px 16px;
   font-size: 14px;
 }
+
+.event-title{
+	font-size: 50px;
+	font-weight: 600;
+	letter-spacing: 0.5px;
+  margin-bottom: 40px;
+}
+.main-title {
+  font-size: 60px;
+  margin-bottom: 40px;
+  font-weight: 600;
+  @media (max-width: 1250px) {font-size: 40px;}
+  @media (max-width: 767.95px){font-size: 30px;margin-bottom: 20px;}
+}
+.sub-text{
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--color-secondary-700);
+}
 .sub-title{
 	font-size: 40px;
 	line-height: 52px;

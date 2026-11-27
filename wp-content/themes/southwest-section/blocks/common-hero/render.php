@@ -61,9 +61,9 @@ if (!empty($styles)) {
                     <?php endif; ?>
                     <?php if ($title): ?>
                         <?php if ($full_banner): ?>
-                            <h1 class="text-shadow mb-5 lg:mb-10"><?php echo esc_html($title); ?></h1>
+                            <h1 class="text-shadow mb-5 lg:mb-10 main-title"><?php echo esc_html($title); ?></h1>
                         <?php else: ?>
-                            <h2 class="mb-5 lg:mb-10"><?php echo esc_html($title); ?></h2>
+                            <h2 class="mb-5 lg:mb-10 sub-title"><?php echo esc_html($title); ?></h2>
                         <?php endif; ?>
                     <?php endif; ?>
                     <?php if ($description): ?>
@@ -85,11 +85,11 @@ if (!empty($styles)) {
                             $link = is_array($btn) && !empty($btn['button']) && is_array($btn['button']) ? $btn['button'] : null;
                             if (!$link || empty($link['url'])) continue;
                             ?>
-                            <a class="btn btn-secondary" href="<?php echo esc_url($link['url']); ?>"
+                            <a class="btn btn-primary" href="<?php echo esc_url($link['url']); ?>"
                                 target="<?php echo esc_attr(!empty($link['target']) ? $link['target'] : '_self'); ?>">
                                 <?php echo esc_html($link['title'] ?? ''); ?>
                                 <?php if (!empty($btn['btn_icon'])): ?>
-                                    <i class="fa-solid fa-arrow-up-right-from-square text-base ml-1" aria-hidden="true"></i>
+                                    <i class="fa-solid fa-arrow-up-right text-base ml-1" aria-hidden="true"></i>
                                 <?php endif; ?>
                             </a>
                         <?php endforeach; ?>

@@ -51,7 +51,7 @@ $slider_id = 'news-media-slider-' . esc_attr($block['id']);
                     $has_link = $link && !empty($link['url']);
                     $card_tag = $has_link ? 'a' : 'div';
                     ?>
-                    <<?php echo $card_tag; ?> class="news-media-slider__card"
+                    <<?php echo $card_tag; ?> class="news-media-slider__card bg-white shadow-lg"
                         <?php if ($has_link): ?>
                             href="<?php echo esc_url($link['url']); ?>"
                             target="<?php echo esc_attr(!empty($link['target']) ? $link['target'] : '_self'); ?>"
@@ -67,11 +67,12 @@ $slider_id = 'news-media-slider-' . esc_attr($block['id']);
                                     <div class="news-media-slider__kicker"><?php echo esc_html($category); ?></div>
                                 <?php endif; ?>
                                 <?php if ($slide_title): ?>
-                                    <div class="text-blue-800 font-semibold lg:text-lg news-media-slider__card-title transition-all duration-300 ease-in-out"><?php echo esc_html($slide_title); ?></div>
+                                    <div class="text-blue-700 font-semibold lg:text-lg news-media-slider__card-title transition-all duration-300 ease-in-out"><?php echo esc_html($slide_title); ?></div>
                                 <?php endif; ?>
                                 <?php if ($slide_description): ?>
                                     <div class="text-gray-700 mt-1 text-sm"><?php echo wp_kses_post($slide_description); ?></div>
                                 <?php endif; ?>
+
                             </div>
                         <?php endif; ?>
                     </<?php echo $card_tag; ?>>
