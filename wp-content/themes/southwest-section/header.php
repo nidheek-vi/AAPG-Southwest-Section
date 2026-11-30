@@ -33,7 +33,7 @@ $current_path  = untrailingslashit(parse_url(strtok($_SERVER['REQUEST_URI'], '?'
                         ?>
                             <a href="<?php echo esc_url($link['url']); ?>"
                                target="<?php echo esc_attr($link['target']); ?>"
-                               class="font-semibold underline">
+                               class="font-semibold underline text-white">
                                 <?php echo esc_html($link['title']); ?>
                             </a>
                         <?php endforeach; ?>
@@ -87,7 +87,7 @@ $current_path  = untrailingslashit(parse_url(strtok($_SERVER['REQUEST_URI'], '?'
                                 ?>
                                     <!-- Dropdown Menu -->
                                     <div class="dropdown<?php echo $dropdown_is_current ? ' is-current' : ''; ?>">
-                                        <div class="dropdown-label cursor-pointer justify-between text-sm lg:text-base">
+                                        <div class="dropdown-label cursor-pointer justify-between text-sm lg:text-base text-black">
                                             <?php echo esc_html($group_title); ?>
                                             <i class="fa-solid fa-chevron-down text-xs"></i>
                                         </div>
@@ -101,7 +101,7 @@ $current_path  = untrailingslashit(parse_url(strtok($_SERVER['REQUEST_URI'], '?'
                                                     <li class="border-b border-gray-100">
                                                         <a href="<?php echo esc_url($link['url']); ?>"
                                                         target="<?php echo esc_attr($link['target']); ?>"
-                                                        class="p-3 font-medium w-full transition-all hover:bg-red-100 hover:text-red-700 flex items-center gap-2 dropdown-item text-sm <?php echo $item_is_current ? ' is-current' : ''; ?>">
+                                                        class="p-3 font-medium w-full transition-all hover:bg-red-100 hover:text-red-700 flex items-center gap-2 dropdown-item text-sm text-black <?php echo $item_is_current ? ' is-current' : ''; ?>">
                                                             <?php echo esc_html($link['title']); ?>
                                                         </a>
                                                     </li>
@@ -116,7 +116,7 @@ $current_path  = untrailingslashit(parse_url(strtok($_SERVER['REQUEST_URI'], '?'
                                         <!-- Direct Link (No Dropdown) -->
                                         <a href="<?php echo esc_url($group_link['url']); ?>"
                                         target="<?php echo esc_attr($group_link['target']); ?>"
-                                        class="cursor-pointer text-sm lg:text-base font-medium hover:text-red-700 py-2 px-3 space-nowrap <?php echo $link_is_current ? ' is-current' : ''; ?>">
+                                        class="cursor-pointer text-sm lg:text-base font-medium hover:text-red-700 py-2 px-3 space-nowrap text-black <?php echo $link_is_current ? ' is-current' : ''; ?>">
                                             <?php echo esc_html($group_link['title']); ?>
                                         </a>
                                     <?php endif; ?>
