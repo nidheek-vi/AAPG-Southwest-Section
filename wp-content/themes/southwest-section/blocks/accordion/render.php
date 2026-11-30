@@ -8,6 +8,7 @@ if (!defined('ABSPATH')) {
 
 $kicker   = get_field('kicker');
 $title    = get_field('title');
+$description    = get_field('description');
 $items    = get_field('items');
 
 if (empty($items) || !is_array($items)) {
@@ -23,7 +24,10 @@ $block_id = !empty($block['anchor']) ? $block['anchor'] : 'accordion-' . wp_uniq
             <div class="kicker"><?php echo esc_html($kicker); ?></div>
         <?php endif; ?>
         <?php if ($title) : ?>
-            <div class="pb-6 lg:pb-8 sub-title"><?php echo esc_html($title); ?></div>
+            <div class="sub-title"><?php echo esc_html($title); ?></div>
+        <?php endif; ?>
+        <?php if ($description) : ?>
+            <div class="pb-10 sub-text"><?php echo wp_kses_post($description); ?></div>
         <?php endif; ?>
 
         <div class="flex flex-col gap-3">

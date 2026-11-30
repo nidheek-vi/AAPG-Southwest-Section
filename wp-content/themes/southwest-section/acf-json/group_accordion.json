@@ -15,7 +15,12 @@
                 "width": "50",
                 "class": "",
                 "id": ""
-            }
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
         },
         {
             "key": "field_acc_title",
@@ -30,7 +35,33 @@
                 "width": "50",
                 "class": "",
                 "id": ""
-            }
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_6b0d76f99d763",
+            "label": "Description",
+            "name": "description",
+            "aria-label": "",
+            "type": "wysiwyg",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 1,
+            "delay": 0
         },
         {
             "key": "field_acc_items",
@@ -51,6 +82,7 @@
             "min": 0,
             "max": 0,
             "collapsed": "field_acc_item_title",
+            "rows_per_page": 20,
             "sub_fields": [
                 {
                     "key": "field_acc_item_kicker",
@@ -65,7 +97,13 @@
                         "width": "50",
                         "class": "",
                         "id": ""
-                    }
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_acc_items"
                 },
                 {
                     "key": "field_acc_item_title",
@@ -80,7 +118,13 @@
                         "width": "50",
                         "class": "",
                         "id": ""
-                    }
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_acc_items"
                 },
                 {
                     "key": "field_acc_item_content",
@@ -100,7 +144,8 @@
                     "toolbar": "basic",
                     "media_upload": 0,
                     "delay": 0,
-                    "default_value": ""
+                    "default_value": "",
+                    "parent_repeater": "field_acc_items"
                 }
             ]
         }
@@ -110,7 +155,7 @@
             {
                 "param": "block",
                 "operator": "==",
-                "value": "acf/accordion"
+                "value": "acf\/accordion"
             }
         ]
     ],
@@ -124,7 +169,7 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "allow_ai_access": false,
+    "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1792154749
+    "modified": 1796044562
 }
