@@ -6,9 +6,6 @@
   box-shadow: 0 0 0 8px rgba(255, 255, 255, .12);
 }
 
-.member-societies .ms-tab { color: var(--color-indigo-900); transition: background .2s, color .2s; }
-.member-societies .ms-tab:hover { background: var(--color-red-50); }
-.member-societies .ms-tab-icon { background: #e8e8e8; color: #777; }
 .member-societies .ms-tab-sub { color: #777; }
 .member-societies .ms-tab.is-active {
   color: #fff;
@@ -18,5 +15,4 @@
 .member-societies .ms-tab.is-active .ms-tab-sub { color: rgba(255, 255, 255, .75); }
 .member-societies .shrink-0-fix { flex-shrink: 0; }
 
-.member-societies .ms-role { color: var(--color-red-700); }
 .member-societies .ms-avatar { background: linear-gradient(135deg, var(--color-red-700), #0b1a4a); flex-shrink: 0; }

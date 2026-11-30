@@ -212,7 +212,7 @@
     font-weight: inherit;
   } */
   a {
-    color: inherit;
+    color: var(--color-blue-400);
     -webkit-text-decoration: inherit;
     text-decoration: inherit;
   }

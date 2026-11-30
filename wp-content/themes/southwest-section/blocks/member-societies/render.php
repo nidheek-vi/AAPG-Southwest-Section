@@ -6,8 +6,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+$title  = get_field('title');
 $tabs_title  = get_field('tabs_title');
-$kicker      = get_field('kicker');
 $parent_link = get_field('parent_link');
 $societies   = get_field('societies');
 
@@ -17,9 +17,6 @@ if (empty($societies) || !is_array($societies)) {
 
 $initials = function ($name) {
     $name = trim((string) $name);
-    if ($name === '' || strcasecmp($name, 'vacant') === 0) {
-        return '—';
-    }
     $parts = preg_split('/\s+/', $name);
     $out   = mb_substr($parts[0], 0, 1);
     if (count($parts) > 1) {
@@ -34,6 +31,9 @@ $block_id = !empty($block['anchor']) ? $block['anchor'] : 'member-societies-' . 
 <section class="section bg-gradient-to-br from-red-50 bg-pink-100 member-societies"  id="<?php echo esc_attr($block_id); ?>" data-member-societies>
     <!-- Tabs + content -->
     <div class="container">
+        <?php if($title):?>
+            <div class="mb-5 lg:mb-10 sub-title"><?php echo esc_html($title);?> </div>
+        <?php endif;?>
         <div class="flex flex-col lg:flex-row gap-6 items-start">
 
             <aside class="w-full lg:w-64 bg-white rounded-xl shadow-sm p-3 lg:sticky" style="top:6rem">
@@ -42,9 +42,9 @@ $block_id = !empty($block['anchor']) ? $block['anchor'] : 'member-societies-' . 
                     <?php foreach ($societies as $i => $s) :
                         $logo = $s['logo'] ?? null; ?>
                         <li class="shrink-0-fix">
-                            <button type="button" role="tab" class="ms-tab w-full flex items-center gap-3 p-2 rounded-lg text-left <?php echo $i ? '' : 'is-active'; ?>"
+                            <button type="button" role="tab" class="ms-tab hover:bg-red-50 w-full flex items-center gap-3 p-2 rounded-lg text-left <?php echo $i ? '' : 'is-active'; ?>"
                                 data-ms-tab="<?php echo (int) $i; ?>" aria-selected="<?php echo $i ? 'false' : 'true'; ?>">
-                                <span class="ms-tab-icon w-8 h-8 rounded-full flex items-center justify-center overflow-hidden">
+                                <span class="ms-tab-icon w-8 h-8 rounded-full flex items-center justify-center overflow-hidden bg-gray-100 text-gray-800">
                                     <?php if (!empty($logo['url'])) : ?>
                                         <img class="w-full h-full object-cover" src="<?php echo esc_url($logo['sizes']['thumbnail'] ?? $logo['url']); ?>" alt="">
                                     <?php else : ?>
@@ -70,7 +70,7 @@ $block_id = !empty($block['anchor']) ? $block['anchor'] : 'member-societies-' . 
                         ?>
                             <div class="relative z-10 w-full lg:p-6 xl:p-8 rounded-t-xl" data-ms-panel="<?php echo (int) $i; ?>" <?php echo $i ? 'hidden' : ''; ?>>
                                 <div class="flex flex-col sm:flex-row items-center gap-6 lg:gap-8">
-                                    <div class="ms-logo w-32 h-32 rounded-full flex items-center justify-center overflow-hidden">
+                                    <div class="ms-logo w-32 h-32 rounded-full flex items-center justify-center overflow-hidden flex-shrink-0">
                                         <?php if (!empty($logo['url'])) : ?>
                                             <img class="w-full h-full object-cover" src="<?php echo esc_url($logo['url']); ?>" alt="<?php echo esc_attr($logo['alt'] ?: ($s['name'] ?? '')); ?>">
                                         <?php else : ?>
@@ -79,9 +79,11 @@ $block_id = !empty($block['anchor']) ? $block['anchor'] : 'member-societies-' . 
                                     </div>
 
                                     <div class="text-center sm:text-left">
-                                        <div class="kicker">
-                                            <?php echo esc_html($kicker); ?>
-                                        </div>
+                                        <?php if (!empty($s['kicker'])) : ?>
+                                            <div class="kicker">
+                                                <?php echo esc_html($s['kicker']); ?>
+                                            </div>
+                                        <?php endif; ?>
                                         <h2 class="sub-title"><?php echo esc_html($s['name'] ?? ''); ?></h2>
                                         <?php if (!empty($s['region'])) : ?>
                                             <p class="text-sm mb-4"><i class="fa-solid fa-location-dot mr-1 ms-hero-kicker" aria-hidden="true"></i> <?php echo esc_html($s['region']); ?></p>
@@ -114,18 +116,19 @@ $block_id = !empty($block['anchor']) ? $block['anchor'] : 'member-societies-' . 
 
                         <?php if (!empty($officers)) : ?>
                             <?php if (!empty($s['officers_title'])) : ?>
-                                <h3 class="text-2xl font-bold text-primary mb-4"><?php echo esc_html($s['officers_title']); ?></h3>
+                                <h3 class="text-2xl font-bold text-blue-700 mb-4"><?php echo esc_html($s['officers_title']); ?></h3>
                             <?php endif; ?>
                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                                 <?php foreach ($officers as $o) :
                                     $name = trim((string) ($o['name'] ?? ''));
                                     $name = $name !== '' ? $name : 'Vacant';
                                     ?>
-                                    <div class="ms-officer flex items-center gap-3 bg-white rounded-lg shadow-sm p-4">
+                                    <div class="ms-officer flex gap-3 bg-white rounded-lg shadow-sm p-4">
                                         <span class="ms-avatar w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold text-white"><?php echo esc_html($initials($name)); ?></span>
                                         <span class="leading-tight min-w-0">
-                                            <span class="block text-xs font-bold uppercase ms-role"><?php echo esc_html($o['role'] ?? ''); ?></span>
-                                            <span class="block text-sm font-bold"><?php echo esc_html($name); ?></span>
+                                            <div class="font-bold uppercase text-red-700"><?php echo esc_html($name); ?></div>
+                                            <div class="text-sm font-bold"><?php echo esc_html($o['role'] ?? ''); ?></div>
+                                            <div class="text-sm text-gray-700"><?php echo esc_html($o['company'] ?? ''); ?></div>
                                         </span>
                                     </div>
                                 <?php endforeach; ?>

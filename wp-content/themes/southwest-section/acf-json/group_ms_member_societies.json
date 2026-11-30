@@ -3,6 +3,27 @@
     "title": "Member Societies",
     "fields": [
         {
+            "key": "field_6b0d406c43624",
+            "label": "Title",
+            "name": "title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_ms_tabs_title",
             "label": "Tabs Heading",
             "name": "tabs_title",
@@ -16,39 +37,11 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "Member Societies"
-        },
-        {
-            "key": "field_ms_kicker",
-            "label": "Hero Kicker",
-            "name": "kicker",
-            "aria-label": "",
-            "type": "text",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "33",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "Member Society"
-        },
-        {
-            "key": "field_ms_parent",
-            "label": "Breadcrumb Parent Page",
-            "name": "parent_link",
-            "aria-label": "",
-            "type": "link",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "34",
-                "class": "",
-                "id": ""
-            },
-            "return_format": "array"
+            "default_value": "Member Societies",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
         },
         {
             "key": "field_ms_societies",
@@ -69,21 +62,28 @@
             "min": 0,
             "max": 0,
             "collapsed": "field_ms_s_name",
+            "rows_per_page": 20,
             "sub_fields": [
                 {
-                    "key": "field_ms_s_name",
-                    "label": "Society Name",
-                    "name": "name",
+                    "key": "field_ms_s_tab",
+                    "label": "Tab Label",
+                    "name": "tab_label",
                     "aria-label": "",
                     "type": "text",
                     "instructions": "",
-                    "required": 1,
+                    "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
                         "width": "40",
                         "class": "",
                         "id": ""
-                    }
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_ms_societies"
                 },
                 {
                     "key": "field_ms_s_short",
@@ -98,22 +98,56 @@
                         "width": "20",
                         "class": "",
                         "id": ""
-                    }
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_ms_societies"
                 },
                 {
-                    "key": "field_ms_s_tab",
-                    "label": "Tab Label",
-                    "name": "tab_label",
+                    "key": "field_ms_s_name",
+                    "label": "Society Name",
+                    "name": "name",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "40",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_ms_societies"
+                },
+                {
+                    "key": "field_6b0d442743625",
+                    "label": "Kicker",
+                    "name": "kicker",
                     "aria-label": "",
                     "type": "text",
                     "instructions": "",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
-                        "width": "40",
+                        "width": "20",
                         "class": "",
                         "id": ""
-                    }
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_ms_societies"
                 },
                 {
                     "key": "field_ms_s_logo",
@@ -125,13 +159,22 @@
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
-                        "width": "30",
+                        "width": "20",
                         "class": "",
                         "id": ""
                     },
                     "return_format": "array",
+                    "library": "all",
+                    "min_width": "",
+                    "min_height": "",
+                    "min_size": "",
+                    "max_width": "",
+                    "max_height": "",
+                    "max_size": "",
+                    "mime_types": "",
+                    "allow_in_bindings": 1,
                     "preview_size": "thumbnail",
-                    "library": "all"
+                    "parent_repeater": "field_ms_societies"
                 },
                 {
                     "key": "field_ms_s_region",
@@ -143,10 +186,17 @@
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
-                        "width": "35",
+                        "width": "25",
                         "class": "",
                         "id": ""
-                    }
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 1,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_ms_societies"
                 },
                 {
                     "key": "field_ms_s_web",
@@ -162,7 +212,9 @@
                         "class": "",
                         "id": ""
                     },
-                    "return_format": "array"
+                    "return_format": "array",
+                    "allow_in_bindings": 1,
+                    "parent_repeater": "field_ms_societies"
                 },
                 {
                     "key": "field_ms_s_about",
@@ -181,7 +233,9 @@
                     "tabs": "all",
                     "toolbar": "basic",
                     "media_upload": 0,
-                    "delay": 0
+                    "delay": 0,
+                    "default_value": "",
+                    "parent_repeater": "field_ms_societies"
                 },
                 {
                     "key": "field_ms_s_otitle",
@@ -196,7 +250,13 @@
                         "width": "",
                         "class": "",
                         "id": ""
-                    }
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_ms_societies"
                 },
                 {
                     "key": "field_ms_officers",
@@ -220,21 +280,6 @@
                     "rows_per_page": 20,
                     "sub_fields": [
                         {
-                            "key": "field_ms_o_role",
-                            "label": "Role",
-                            "name": "role",
-                            "aria-label": "",
-                            "type": "text",
-                            "instructions": "",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "40",
-                                "class": "",
-                                "id": ""
-                            }
-                        },
-                        {
                             "key": "field_ms_o_name",
                             "label": "Name",
                             "name": "name",
@@ -244,12 +289,64 @@
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
-                                "width": "40",
+                                "width": "",
                                 "class": "",
                                 "id": ""
-                            }
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 1,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_repeater": "field_ms_officers"
+                        },
+                        {
+                            "key": "field_ms_o_role",
+                            "label": "Role",
+                            "name": "role",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 1,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_repeater": "field_ms_officers"
+                        },
+                        {
+                            "key": "field_6b0d482164be6",
+                            "label": "Company",
+                            "name": "company",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_repeater": "field_ms_officers"
                         }
-                    ]
+                    ],
+                    "parent_repeater": "field_ms_societies"
                 }
             ]
         }
@@ -259,7 +356,7 @@
             {
                 "param": "block",
                 "operator": "==",
-                "value": "acf/member-societies"
+                "value": "acf\/member-societies"
             }
         ]
     ],
@@ -273,7 +370,7 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "allow_ai_access": false,
+    "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1793000000
+    "modified": 1796034215
 }
