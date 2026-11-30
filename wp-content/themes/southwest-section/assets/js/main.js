@@ -86,24 +86,53 @@ jQuery(document).ready(function($) {
       }
    });
 
-     $(".event-description-wrapper").each(function () {
-         var $wrapper = $(this);
-         var $description = $wrapper.find(".event-description");
-         var $button = $wrapper.find(".read-more-btn");
-         var collapsedHeight = 350;
-         if ($description[0].scrollHeight <= collapsedHeight) {
-            $button.hide();
-            return;
+   $(".event-description-wrapper").each(function () {
+      var $wrapper = $(this);
+      var $description = $wrapper.find(".event-description");
+      var $button = $wrapper.find(".read-more-btn");
+      var collapsedHeight = 350;
+      if ($description[0].scrollHeight <= collapsedHeight) {
+         $button.hide();
+         return;
+      }
+      $button.on("click", function () {
+         $description.toggleClass("expanded");
+         if ($description.hasClass("expanded")) {
+         $button.text("Read Less");
+         } else {
+         $button.text("Read More");
          }
-         $button.on("click", function () {
-            $description.toggleClass("expanded");
-            if ($description.hasClass("expanded")) {
-            $button.text("Read Less");
-            } else {
-            $button.text("Read More");
-            }
-         });
       });
+   });
+
+   // Member Societies tabs
+   $('[data-member-societies]').each(function() {
+      const $root = $(this);
+      const $tabs = $root.find('[data-ms-tab]');
+      const $panels = $root.find('[data-ms-panel]');
+
+      function activate(i, updateHash) {
+         $tabs.removeClass('is-active').attr('aria-selected', 'false');
+         $tabs.filter('[data-ms-tab="' + i + '"]').addClass('is-active').attr('aria-selected', 'true');
+         $panels.prop('hidden', true).filter('[data-ms-panel="' + i + '"]').prop('hidden', false);
+         if (updateHash && history.replaceState) {
+            history.replaceState(null, '', '#' + $root.attr('id') + '-' + i);
+         }
+      }
+
+      $tabs.on('click', function() { activate($(this).data('ms-tab'), true); });
+      $tabs.on('keydown', function(e) {
+         const idx = $tabs.index(this);
+         const next = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? idx + 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? idx - 1 : null;
+         if (next === null) return;
+         e.preventDefault();
+         const $t = $tabs.eq((next + $tabs.length) % $tabs.length).trigger('focus');
+         activate($t.data('ms-tab'), true);
+      });
+
+      const m = window.location.hash.match(new RegExp('^#' + $root.attr('id') + '-(\\d+)$'));
+      if (m && $tabs.filter('[data-ms-tab="' + m[1] + '"]').length) activate(m[1], false);
+   });
   })
 // Read more / less
 jQuery(document).ready(function($) {

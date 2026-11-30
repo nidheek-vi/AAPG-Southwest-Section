@@ -50,7 +50,7 @@
             "name": "section",
             "aria-label": "",
             "type": "select",
-            "instructions": "Which group of people this block shows.",
+            "instructions": "",
             "required": 1,
             "conditional_logic": 0,
             "wrapper": {

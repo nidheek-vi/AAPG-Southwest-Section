@@ -32,9 +32,7 @@
   text-transform: uppercase;
   line-height: 1.25;
 	margin-bottom: 8px;
-  @media (max-width: 768px) {
-      font-size: 1rem;
-  }
+	font-weight: 700;
 }
 .kicker:before {
     content: "";

@@ -8,7 +8,7 @@
             "name": "section_id",
             "aria-label": "",
             "type": "text",
-            "instructions": "Enter a unique ID for the section",
+            "instructions": "",
             "required": 0,
             "conditional_logic": false,
             "wrapper": {
@@ -31,7 +31,7 @@
             "name": "bg_image",
             "aria-label": "",
             "type": "image",
-            "instructions": "Upload a background image for the container",
+            "instructions": "",
             "required": 0,
             "conditional_logic": false,
             "wrapper": {
@@ -58,7 +58,7 @@
             "name": "background_color",
             "aria-label": "",
             "type": "color_picker",
-            "instructions": "Select background color",
+            "instructions": "",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -79,7 +79,7 @@
             "name": "mask_curve",
             "aria-label": "",
             "type": "select",
-            "instructions": "Choose the mask curve for the container",
+            "instructions": "",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -116,7 +116,7 @@
             "name": "show_breadcrumb",
             "aria-label": "",
             "type": "true_false",
-            "instructions": "Choose whether to show breadcrumb or not",
+            "instructions": "",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -145,7 +145,7 @@
             "name": "title",
             "aria-label": "",
             "type": "text",
-            "instructions": "Add a title for the container",
+            "instructions": "",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -165,7 +165,7 @@
             "name": "description",
             "aria-label": "",
             "type": "wysiwyg",
-            "instructions": "Add a description for the container",
+            "instructions": "",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {

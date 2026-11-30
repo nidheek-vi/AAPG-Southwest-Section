@@ -6,10 +6,14 @@
                     <?php
                     $col_title = get_sub_field( 'title' );
                     $col_span  = get_sub_field( 'column_span' );
+                    $data  = get_sub_field( 'data' );
                     ?>
                     <div class="<?php echo esc_attr( $col_span ); ?>">
                         <?php if ( $col_title ) : ?>
                             <h3 class="text-lg font-bold mb-4"><?php echo esc_html( $col_title ); ?></h3>
+                        <?php endif; ?>
+                        <?php if ( $data ) : ?>
+                            <div class="mb-2"><?php echo wp_kses_post( $data ); ?></div>
                         <?php endif; ?>
                         <?php if ( have_rows( 'links' ) ) : ?>
                             <ul class="flex flex-col gap-2">
