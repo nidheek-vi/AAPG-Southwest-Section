@@ -68,7 +68,7 @@ $block_id = !empty($block['anchor']) ? $block['anchor'] : 'member-societies-' . 
                     $officers = $s['officers'] ?? [];
                     $label    = $s['tab_label'] ?: ($s['name'] ?? '');
                     ?>
-                    <div class="ms-item mb-5 lg:mb-0 <?php echo $i ? '' : 'is-active is-open'; ?>" data-ms-item="<?php echo (int) $i; ?>">
+                    <div class="ms-item mb-4 lg:mb-0 <?php echo $i ? '' : 'is-active is-open'; ?>" data-ms-item="<?php echo (int) $i; ?>">
                         <button type="button" class="ms-acc-head" data-ms-acc="<?php echo (int) $i; ?>" aria-expanded="<?php echo $i ? 'false' : 'true'; ?>">
                             <span class="ms-tab-icon w-8 h-8 rounded-full flex items-center justify-center overflow-hidden bg-gray-100 text-gray-800">
                                 <?php if (!empty($logo['url'])) : ?>

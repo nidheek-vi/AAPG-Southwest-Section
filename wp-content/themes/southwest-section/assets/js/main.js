@@ -105,6 +105,26 @@ jQuery(document).ready(function($) {
       });
    });
 
+   // Accordion block
+   $('[data-accordion]').each(function() {
+      const $root = $(this);
+
+      function setState($item, open) {
+         $item.find('[data-accordion-head]').attr('aria-expanded', open ? 'true' : 'false');
+         $item.find('[data-accordion-body]').toggleClass('hidden', !open);
+         $item.find('[data-accordion-icon]').toggleClass('rotate-180', open);
+      }
+
+      $root.find('[data-accordion-head]').on('click', function() {
+         const $item = $(this).closest('[data-accordion-item]');
+         const open = $(this).attr('aria-expanded') !== 'true';
+         if (open) {
+            $root.find('[data-accordion-item]').not($item).each(function() { setState($(this), false); });
+         }
+         setState($item, open);
+      });
+   });
+
    // Member Societies: tabs on desktop, accordion on mobile
    $('[data-member-societies]').each(function() {
       const $root = $(this);
