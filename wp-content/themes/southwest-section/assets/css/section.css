@@ -26,6 +26,10 @@
 	 z-index: 1;
 	 pointer-events: none;
 }
+ .section.left-img-hero.bg-overlay.has-bg-image::before {
+	 background: linear-gradient(to top right, rgba(2,44,80,.999) 0%, rgba(2,44,80,.887) 20%, rgba(2,44,80,.64) 50%, rgba(2,44,80,.32) 90%, rgba(2,44,80,.005) 100%, rgba(2,44,80,0) 100%);
+	 mix-blend-mode: normal;
+}
 .kicker {
   color: var(--color-red-700);
   font-size: 1rem;

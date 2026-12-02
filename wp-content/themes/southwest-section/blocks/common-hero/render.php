@@ -33,7 +33,7 @@ if (!empty($styles)) {
 ?>
 
 <section
-    class="section overflow-hidden left-img-hero <?php echo esc_attr($bg_overlay ? 'bg-overlay' : ''); ?> <?php echo esc_attr($full_banner ? 'full-banner' : ''); ?>"
+    class="section overflow-hidden left-img-hero <?php echo esc_attr($bg_overlay ? 'bg-overlay' : ''); ?> <?php echo esc_attr($full_banner ? 'full-banner' : ''); ?> <?php echo esc_attr(!empty($bg_image) ? 'has-bg-image' : ''); ?>"
     <?php echo $bg_style; ?>>
     <?php if ($bg_video): ?>
         <div class="absolute top-0 left-0 w-full h-full">
