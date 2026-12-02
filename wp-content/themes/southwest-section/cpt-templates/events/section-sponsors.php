@@ -49,14 +49,14 @@ if (!empty($sponsors) || !empty($support_sponsors)):
                 ?>
                 <div class="flex flex-col items-center gap-4 max-w-full">
                   <?php if ($sponsor_url): ?>
-                    <a href="<?php echo esc_url($sponsor_url); ?>" target="_blank" class="flex items-center justify-center bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-lg transition-all duration-300 max-w-full max-h-48"
+                    <a href="<?php echo esc_url($sponsor_url); ?>" target="_blank" class="flex items-center justify-center bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-lg transition-all duration-300 max-w-full max-h-56"
                       style="width:<?php echo esc_attr($w); ?>px">
                     <?php else: ?>
-                      <div class="flex items-center justify-center bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-lg transition-all duration-300 max-w-full max-h-48" style="width:<?php echo esc_attr($w); ?>px">
+                      <div class="flex items-center justify-center bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-lg transition-all duration-300 max-w-full max-h-56" style="width:<?php echo esc_attr($w); ?>px">
                       <?php endif; ?>
 
                       <?php if ($logo): ?>
-                        <img src="<?php echo esc_url($logo); ?>" alt="<?php echo esc_attr($title); ?>" loading="lazy">
+                        <img class="max-h-52 max-w-full" src="<?php echo esc_url($logo); ?>" alt="<?php echo esc_attr($title); ?>" loading="lazy">
                       <?php else: ?>
                         <div class="py-6 font-bold text-xl my-0 text-red-700">
                           <?php
