@@ -178,7 +178,13 @@ $render_event = function ($event) {
         <?php endif; ?>
 
         <?php if (!$has_events): ?>
-            <p class="text-center text-gray-500"><?php echo esc_html($empty_message); ?></p>
+            <div class="flex flex-col items-center text-center gap-4 p-6 bg-white rounded-xl border border-dashed border-gray-300 shadow-sm">
+                <div class="flex items-center justify-center w-16 h-16 rounded-full bg-blue-50 text-blue-700 text-2xl">
+                    <i class="fa-regular fa-calendar-xmark" aria-hidden="true"></i>
+                </div>
+                <h4 class="text-blue-800 text-xl lg:text-2xl font-semibold m-0"><?php esc_html_e('No Upcoming Events'); ?></h4>
+                <p class="text-gray-500 max-w-md m-0"><?php echo esc_html($empty_message); ?></p>
+            </div>
         <?php else: ?>
             <?php
             // One tab per year (plus "date to be announced"); the first tab is open.

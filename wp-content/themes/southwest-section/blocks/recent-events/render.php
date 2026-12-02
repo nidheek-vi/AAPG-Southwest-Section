@@ -30,8 +30,8 @@ $slider_id = 'recent-events-' . esc_attr($block['id']);
         </div>
 
         <?php if (empty($events)): ?>
-            <div class="flex flex-col items-center text-center gap-4 py-12 px-6 bg-white rounded-xl border border-dashed border-gray-300 shadow-sm">
-                <div class="flex items-center justify-center w-20 h-20 rounded-full bg-blue-50 text-blue-800 text-3xl">
+            <div class="flex flex-col items-center text-center gap-4 p-6 bg-white rounded-xl border border-dashed border-gray-300 shadow-sm">
+                <div class="flex items-center justify-center w-16 h-16 rounded-full bg-blue-50 text-blue-700 text-2xl">
                     <i class="fa-regular fa-calendar-xmark" aria-hidden="true"></i>
                 </div>
                 <h4 class="text-blue-800 text-xl lg:text-2xl m-0"><?php esc_html_e('No Events Found'); ?></h4>
