@@ -127,8 +127,8 @@
                         "class": "",
                         "id": ""
                     },
-                    "display_format": "d\/m\/Y g:i a",
-                    "return_format": "d\/m\/Y g:i a",
+                    "display_format": "d/m/Y g:i a",
+                    "return_format": "d/m/Y g:i a",
                     "first_day": 1,
                     "default_to_current_date": 0,
                     "allow_in_bindings": 0
@@ -147,8 +147,8 @@
                         "class": "",
                         "id": ""
                     },
-                    "display_format": "d\/m\/Y g:i a",
-                    "return_format": "d\/m\/Y g:i a",
+                    "display_format": "d/m/Y g:i a",
+                    "return_format": "d/m/Y g:i a",
                     "first_day": 1,
                     "default_to_current_date": 0,
                     "allow_in_bindings": 0
@@ -167,8 +167,8 @@
                         "class": "",
                         "id": ""
                     },
-                    "display_format": "d\/m\/Y g:i a",
-                    "return_format": "d\/m\/Y g:i a",
+                    "display_format": "d/m/Y g:i a",
+                    "return_format": "d/m/Y g:i a",
                     "first_day": 1,
                     "default_to_current_date": 0,
                     "allow_in_bindings": 0
@@ -691,8 +691,8 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "display_format": "d\/m\/Y",
-                            "return_format": "d\/m\/Y",
+                            "display_format": "d/m/Y",
+                            "return_format": "d/m/Y",
                             "first_day": 1,
                             "default_to_current_date": 0,
                             "allow_in_bindings": 0
@@ -773,8 +773,8 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "display_format": "d\/m\/Y",
-                            "return_format": "d\/m\/Y",
+                            "display_format": "d/m/Y",
+                            "return_format": "d/m/Y",
                             "first_day": 1,
                             "default_to_current_date": 0,
                             "allow_in_bindings": 0
@@ -793,8 +793,8 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "display_format": "d\/m\/Y",
-                            "return_format": "d\/m\/Y",
+                            "display_format": "d/m/Y",
+                            "return_format": "d/m/Y",
                             "first_day": 1,
                             "default_to_current_date": 0,
                             "allow_in_bindings": 0
@@ -891,8 +891,8 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "display_format": "d\/m\/Y",
-                            "return_format": "d\/m\/Y",
+                            "display_format": "d/m/Y",
+                            "return_format": "d/m/Y",
                             "first_day": 1,
                             "default_to_current_date": 0,
                             "allow_in_bindings": 0
@@ -911,8 +911,8 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "display_format": "d\/m\/Y",
-                            "return_format": "d\/m\/Y",
+                            "display_format": "d/m/Y",
+                            "return_format": "d/m/Y",
                             "first_day": 1,
                             "default_to_current_date": 0,
                             "allow_in_bindings": 0
@@ -1030,8 +1030,8 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "display_format": "d\/m\/Y",
-                            "return_format": "d\/m\/Y",
+                            "display_format": "d/m/Y",
+                            "return_format": "d/m/Y",
                             "first_day": 1,
                             "default_to_current_date": 0,
                             "allow_in_bindings": 0
@@ -1050,8 +1050,8 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "display_format": "d\/m\/Y",
-                            "return_format": "d\/m\/Y",
+                            "display_format": "d/m/Y",
+                            "return_format": "d/m/Y",
                             "first_day": 1,
                             "default_to_current_date": 0,
                             "allow_in_bindings": 0
@@ -1236,8 +1236,8 @@
                         "class": "",
                         "id": ""
                     },
-                    "display_format": "d\/m\/Y",
-                    "return_format": "d\/m\/Y",
+                    "display_format": "d/m/Y",
+                    "return_format": "d/m/Y",
                     "first_day": 1,
                     "default_to_current_date": 0,
                     "allow_in_bindings": 0
@@ -1256,8 +1256,8 @@
                         "class": "",
                         "id": ""
                     },
-                    "display_format": "d\/m\/Y",
-                    "return_format": "d\/m\/Y",
+                    "display_format": "d/m/Y",
+                    "return_format": "d/m/Y",
                     "first_day": 1,
                     "default_to_current_date": 0,
                     "allow_in_bindings": 0
@@ -1325,11 +1325,11 @@
             "append": ""
         },
         {
-            "key": "field_6985972a5c1c2",
-            "label": "Event Location",
-            "name": "event_location",
+            "key": "field_evt_venue_grp",
+            "label": "Event Venue",
+            "name": "event_venue",
             "aria-label": "",
-            "type": "relationship",
+            "type": "group",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -1338,41 +1338,154 @@
                 "class": "",
                 "id": ""
             },
-            "post_type": [
-                "locations"
-            ],
-            "post_status": "",
-            "taxonomy": "",
-            "filters": [
-                "search"
-            ],
-            "return_format": "object",
-            "min": "",
-            "max": "",
             "allow_in_bindings": 0,
-            "elements": "",
-            "bidirectional": 0,
-            "bidirectional_target": []
-        },
-        {
-            "key": "field_69ba96f4d11f1",
-            "label": "Location Map",
-            "name": "location_map",
-            "aria-label": "",
-            "type": "google_map",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "center_lat": "",
-            "center_lng": "",
-            "zoom": "",
-            "height": "",
-            "allow_in_bindings": 0
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_evt_v_nm",
+                    "label": "Venue Name",
+                    "name": "venue_name",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "100",
+                        "class": "",
+                        "id": ""
+                    },
+                    "allow_in_bindings": 0
+                },
+                {
+                    "key": "field_evt_v_a1",
+                    "label": "Address",
+                    "name": "address1",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "100",
+                        "class": "",
+                        "id": ""
+                    },
+                    "allow_in_bindings": 0
+                },
+                {
+                    "key": "field_evt_v_ct",
+                    "label": "City",
+                    "name": "city",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "allow_in_bindings": 0
+                },
+                {
+                    "key": "field_evt_v_st",
+                    "label": "State",
+                    "name": "state",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "allow_in_bindings": 0
+                },
+                {
+                    "key": "field_evt_v_zp",
+                    "label": "Zip Code",
+                    "name": "zip_code",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "allow_in_bindings": 0
+                },
+                {
+                    "key": "field_evt_v_co",
+                    "label": "Country",
+                    "name": "country",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "allow_in_bindings": 0
+                },
+                {
+                    "key": "field_evt_v_ph",
+                    "label": "Phone Number",
+                    "name": "phone_number",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "allow_in_bindings": 0
+                },
+                {
+                    "key": "field_evt_v_em",
+                    "label": "Email",
+                    "name": "email",
+                    "aria-label": "",
+                    "type": "email",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "allow_in_bindings": 0
+                },
+                {
+                    "key": "field_evt_v_ws",
+                    "label": "Website",
+                    "name": "website",
+                    "aria-label": "",
+                    "type": "url",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "100",
+                        "class": "",
+                        "id": ""
+                    },
+                    "allow_in_bindings": 0
+                }
+            ]
         },
         {
             "key": "field_69a95dbb0a766",
@@ -1441,35 +1554,183 @@
                     "parent_repeater": "field_698efad258fca"
                 },
                 {
-                    "key": "field_698efb0558fcd",
-                    "label": "Location",
-                    "name": "location",
+                    "key": "field_lodg_loc_grp",
+                    "label": "Lodging Location",
+                    "name": "lodging_location",
                     "aria-label": "",
-                    "type": "relationship",
+                    "type": "group",
                     "instructions": "",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
-                        "width": "50",
+                        "width": "",
                         "class": "",
                         "id": ""
                     },
-                    "post_type": [
-                        "locations"
-                    ],
-                    "post_status": "",
-                    "taxonomy": "",
-                    "filters": [
-                        "search"
-                    ],
-                    "return_format": "object",
-                    "min": "",
-                    "max": "",
                     "allow_in_bindings": 0,
-                    "elements": "",
-                    "bidirectional": 0,
-                    "bidirectional_target": [],
-                    "parent_repeater": "field_698efad258fca"
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_lodg_v_nm",
+                            "label": "Venue Name",
+                            "name": "venue_name",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "100",
+                                "class": "",
+                                "id": ""
+                            },
+                            "allow_in_bindings": 0
+                        },
+                        {
+                            "key": "field_lodg_v_a1",
+                            "label": "Address",
+                            "name": "address1",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "100",
+                                "class": "",
+                                "id": ""
+                            },
+                            "allow_in_bindings": 0
+                        },
+                        {
+                            "key": "field_lodg_v_ct",
+                            "label": "City",
+                            "name": "city",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "allow_in_bindings": 0
+                        },
+                        {
+                            "key": "field_lodg_v_st",
+                            "label": "State",
+                            "name": "state",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "allow_in_bindings": 0
+                        },
+                        {
+                            "key": "field_lodg_v_zp",
+                            "label": "Zip Code",
+                            "name": "zip_code",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "allow_in_bindings": 0
+                        },
+                        {
+                            "key": "field_lodg_v_co",
+                            "label": "Country",
+                            "name": "country",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "allow_in_bindings": 0
+                        },
+                        {
+                            "key": "field_lodg_v_ph",
+                            "label": "Phone Number",
+                            "name": "phone_number",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "allow_in_bindings": 0
+                        },
+                        {
+                            "key": "field_lodg_v_em",
+                            "label": "Email",
+                            "name": "email",
+                            "aria-label": "",
+                            "type": "email",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "allow_in_bindings": 0
+                        },
+                        {
+                            "key": "field_lodg_v_ws",
+                            "label": "Website",
+                            "name": "website",
+                            "aria-label": "",
+                            "type": "url",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "100",
+                                "class": "",
+                                "id": ""
+                            },
+                            "allow_in_bindings": 0
+                        },
+                        {
+                            "key": "field_lodg_v_dir",
+                            "label": "Directions URL",
+                            "name": "directions_url",
+                            "aria-label": "",
+                            "type": "url",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "100",
+                                "class": "",
+                                "id": ""
+                            },
+                            "allow_in_bindings": 0
+                        }
+                    ]
                 },
                 {
                     "key": "field_698efaf858fcc",

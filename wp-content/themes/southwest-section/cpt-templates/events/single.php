@@ -11,7 +11,8 @@ if (have_posts()):
         $event_form = get_field("form");
         $event_type = get_field("event_type");
         $event_subtitle = get_field('event_subtitle');
-        $event_location = get_field('event_location');
+        $event_venue = get_field('event_venue');
+        $event_location = $event_venue['venue_name'] ?? '';
         $actions = get_field('actions');
         $sponsors = get_field('sponsors');
         $support_sponsors = get_field('support_sponsors');

@@ -22,12 +22,11 @@
         </div>
       <?php endif; ?>
       <div class="d-flex flex-column align-items-center gap-2 mt-3">
-        <?php if (!empty($event_location)):
-          $location = $event_location[0]; ?>
+        <?php if (!empty($event_location)): ?>
           <div class="d-flex align-items-center text-start gap-2">
             <i class="fa-light fa-location-dot text-orange"></i>
             <span class="fw-medium">
-              <?php echo esc_html(get_the_title($location->ID)); ?>
+              <?php echo esc_html($event_location); ?>
             </span>
           </div>
         <?php endif; ?>

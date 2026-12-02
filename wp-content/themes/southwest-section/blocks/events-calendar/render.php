@@ -34,14 +34,8 @@ foreach ($events_query->posts as $event_post) {
 
     $start = vivansh_parse_event_date($event_dates['event_start_date'] ?? '');
 
-    $location_name = '';
-    $location = get_field('event_location', $event_post->ID);
-    if (!empty($location) && is_array($location)) {
-        $first_location = reset($location);
-        if (is_object($first_location)) {
-            $location_name = get_the_title($first_location);
-        }
-    }
+    $venue = get_field('event_venue', $event_post->ID);
+    $location_name = $venue['venue_name'] ?? '';
 
     $item = array(
         'post'     => $event_post,

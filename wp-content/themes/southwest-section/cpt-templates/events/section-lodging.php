@@ -11,7 +11,7 @@ if ($lodging_rows): ?>
         <?php foreach ($lodging_rows as $index => $row):
           $info = $row['info'] ?? '';
           $link = $row['link'] ?? '';
-          $locations = $row['location'] ?? [];
+          $lodging_location = $row['lodging_location'] ?? [];
 
           $link_url = $link['url'] ?? '';
           $link_title = $link['title'] ?? 'Booking Info';
@@ -36,19 +36,15 @@ if ($lodging_rows): ?>
                 <?php endif; ?>
               </div>
             <?php endif; ?>
-            <?php if (!empty($locations)): ?>
+            <?php if (!empty(array_filter($lodging_location))): ?>
               <div class="my-6">
-                <?php foreach ($locations as $location_post):
-                  $location_id = $location_post->ID;
-                  $location_title = get_the_title($location_id);
-                  $address_group = get_field('address', $location_id);
-                  $map_group = get_field('map_data', $location_id);
-                  $phone = get_field('phone_number', $location_id);
-                  $email = get_field('email', $location_id);
-                  $website = get_field('website', $location_id);
-
-                  // Use ACF image field instead of featured image
-                  $image_url_full = get_the_post_thumbnail_url($location_id);
+                <?php foreach ([$lodging_location] as $unused):
+                  $location_title = $lodging_location['venue_name'] ?? '';
+                  $address_group = $lodging_location;
+                  $phone = $lodging_location['phone_number'] ?? '';
+                  $email = $lodging_location['email'] ?? '';
+                  $website = $lodging_location['website'] ?? '';
+                  $image_url_full = '';
 
                   $address_parts = array_filter([
                     $address_group['address1'] ?? '',
@@ -58,7 +54,7 @@ if ($lodging_rows): ?>
                     $address_group['country'] ?? ''
                   ]);
                   $full_address = implode(', ', $address_parts);
-                  $map_url = $map_group['mapurl'] ?? '';
+                  $map_url = $lodging_location['directions_url'] ?? '';
                   ?>
 
                   <div class="p-6 rounded-2xl shadow-sm border-0 mb-4">
