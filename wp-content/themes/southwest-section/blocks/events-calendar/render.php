@@ -105,7 +105,7 @@ $render_event = function ($event) {
     $start = $event['start'];
     $place = $event['city'] ?: $event['location'];
     ?>
-    <a href="<?php echo esc_url(get_permalink($post)); ?>" class="flex flex-col h-full bg-white border border-gray-200 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300">
+    <a href="<?php echo esc_url(get_permalink($post)); ?>" target="_blank" class="flex flex-col h-full bg-white border border-gray-200 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300">
         <div class="relative h-48 bg-blue-700 shrink-0">
             <?php if ($event['image']): ?>
                 <img class="w-full h-full object-cover" src="<?php echo esc_url($event['image']); ?>" alt="" loading="lazy">
