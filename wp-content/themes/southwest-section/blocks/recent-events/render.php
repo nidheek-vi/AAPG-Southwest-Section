@@ -19,7 +19,7 @@ $slider_id = 'recent-events-' . esc_attr($block['id']);
     <div class="container">
         <div class="text-center mx-auto max-w-3xl">
             <?php if ($kicker): ?>
-                <div class="text-sm font-bold uppercase tracking-widest text-yellow-900 mb-3"><?php echo esc_html($kicker); ?></div>
+                <div class="kicker"><?php echo esc_html($kicker); ?></div>
             <?php endif; ?>
             <?php if ($title): ?>
                 <h2 class="sub-title"><?php echo esc_html($title); ?></h2>
@@ -35,7 +35,7 @@ $slider_id = 'recent-events-' . esc_attr($block['id']);
                     <i class="fa-regular fa-calendar-xmark" aria-hidden="true"></i>
                 </div>
                 <h4 class="text-blue-800 text-xl lg:text-2xl m-0"><?php esc_html_e('No Events Found'); ?></h4>
-                <p class="text-gray-500 max-w-md m-0"><?php esc_html_e('No upcoming events found in the Eastern Section. Please check back soon.'); ?></p>
+                <p class="text-gray-500 max-w-md m-0"><?php esc_html_e('No upcoming events found in the Southwest Section. Please check back soon.'); ?></p>
             </div>
         <?php else: ?>
 

@@ -12,21 +12,13 @@ $button          = get_field('button');
 
 $articles  = aapg_recent_news_get_articles($tag, $count);
 $slider_id = 'recent-news-' . esc_attr($block['id']);
-
-// No articles and no cached copy: show nothing on the front end.
-if (empty($articles)) {
-    if (is_admin()) {
-        echo '<p>Recent News: no articles returned for tag "' . esc_html($tag) . '".</p>';
-    }
-    return;
-}
 ?>
 
 <section class="section news-media-slider recent-news">
     <div class="container">
         <div class="text-center mx-auto max-w-3xl">
             <?php if ($kicker): ?>
-                <div class="text-sm font-bold uppercase tracking-widest text-yellow-900 mb-3"><?php echo esc_html($kicker); ?></div>
+                <div class="kicker"><?php echo esc_html($kicker); ?></div>
             <?php endif; ?>
             <?php if ($title): ?>
                 <h2 class="sub-title"><?php echo esc_html($title); ?></h2>
@@ -35,6 +27,16 @@ if (empty($articles)) {
                 <p class="text-base md:text-lg text-gray-700 mb-10"><?php echo wp_kses_post($subtitle); ?></p>
             <?php endif; ?>
         </div>
+
+        <?php if (empty($articles)): ?>
+            <div class="flex flex-col items-center text-center gap-4 py-12 px-6 bg-white rounded-xl border border-dashed border-gray-300 shadow-sm">
+                <div class="flex items-center justify-center w-20 h-20 rounded-full bg-blue-50 text-blue-800 text-3xl">
+                    <i class="fa-regular fa-newspaper" aria-hidden="true"></i>
+                </div>
+                <h4 class="text-blue-800 text-xl lg:text-2xl m-0"><?php esc_html_e('No Articles Found'); ?></h4>
+                <p class="text-gray-500 max-w-md m-0"><?php esc_html_e('No articles found in the Southwest Section. Please check back soon.'); ?></p>
+            </div>
+        <?php else: ?>
 
         <?php if ($show_arrows): ?>
             <div class="news-media-slider__nav flex gap-3 shrink-0 justify-end">
@@ -95,6 +97,7 @@ if (empty($articles)) {
                 </div>
             <?php endforeach; ?>
         </div>
+        <?php endif; ?>
 
         <?php if (!empty($button) && is_array($button) && !empty($button['url'])): ?>
             <div class="text-center mt-10">
