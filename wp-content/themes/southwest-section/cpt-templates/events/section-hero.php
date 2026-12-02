@@ -1,36 +1,37 @@
 <!-- top section -->
 <?php $event_date_range = vivansh_format_event_date_range($event_dates); ?>
-<section class="section left-img-hero full-banner bg-overlay text-white flex items-center relative"
+<section class="section left-img-hero full-banner bg-overlay<?php echo !empty($banner_image) ? ' has-bg-image' : ''; ?> text-white flex items-center relative"
   <?php if (!empty($banner_image)): ?> style="background-image: url('<?php echo esc_url($banner_image); ?>');" <?php endif; ?>>
   <div class="container relative z-10 px-3">
-    <div class="text-center flex flex-col items-center gap-3">
-
+    <div class="text-center flex flex-col items-center gap-4 max-w-4xl mx-auto">
       <?php if (!empty($event_date_range)): ?>
-        <div class="d-inline-flex items-center gap-2 bg-white px-3 py-2 rounded-full text-yellow-900 font-semibold mb-2">
-          <i class="fa-solid fa-calendar-days text-secondary"></i>
-          <span><?php echo esc_html($event_date_range); ?></span>
+        <div class="bg-blue-700 border border-blue-400 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 rounded-full px-6 py-3 mt-2">
+          <?php if (!empty($event_date_range)): ?>
+            <span class="flex items-center gap-2 font-medium">
+              <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+              <?php echo esc_html($event_date_range); ?>
+            </span>
+          <?php endif; ?>
         </div>
       <?php endif; ?>
-
-      <h1 class="xl:text-5xl lg:text-4xl text-3xl fw-bold text-shadow m-0">
+      <h1 class="xl:text-6xl lg:text-5xl text-3xl font-semibold text-shadow m-0 leading-tight">
         <?php echo esc_html($title); ?>
       </h1>
 
       <?php if (!empty($event_subtitle)): ?>
-        <div class="lg:mt-5 mx-auto text-lg lg:text-xl">
+        <div class="mx-auto text-lg lg:text-xl text-gray-100 max-w-3xl">
           <?php echo wp_kses_post($event_subtitle); ?>
         </div>
       <?php endif; ?>
-      <div class="d-flex flex-column align-items-center gap-2 mt-3">
-        <?php if (!empty($event_location)): ?>
-          <div class="d-flex align-items-center text-start gap-2">
-            <i class="fa-light fa-location-dot text-orange"></i>
-            <span class="fw-medium">
+
+      <?php if (!empty($event_location)): ?>
+          <?php if (!empty($event_location)): ?>
+            <div class="flex items-center gap-2 font-medium">
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
               <?php echo esc_html($event_location); ?>
-            </span>
-          </div>
-        <?php endif; ?>
-      </div>
+            </div>
+          <?php endif; ?>
+      <?php endif; ?>
       <?php
       // Hero CTA from the event's Actions tab.
       $hero_today = new DateTime('today', wp_timezone());
@@ -98,11 +99,11 @@
       }
       ?>
       <?php if (!empty($hero_buttons)): ?>
-        <div class="mt-5 flex flex-wrap justify-center gap-4">
+        <div class="mt-4 flex flex-wrap justify-center gap-4">
           <?php foreach ($hero_buttons as $hero_button): ?>
             <a href="<?php echo esc_url($hero_button['url']); ?>" target="<?php echo esc_attr($hero_button['target']); ?>"
               <?php echo $hero_button['target'] === '_blank' ? 'rel="noopener"' : ''; ?>
-              class="btn btn-secondary">
+              class="btn btn-primary">
               <?php echo esc_html($hero_button['text']); ?>
             </a>
           <?php endforeach; ?>

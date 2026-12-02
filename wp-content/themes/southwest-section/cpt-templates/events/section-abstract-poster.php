@@ -7,7 +7,7 @@ if ($actions):
 
   if ($abstracts || $posters):
     ?>
-    <section class="section mask-curve mask-curve-2 event-sec" id="abstract-poster-info">
+    <section class="section event-sec" id="abstract-poster-info">
       <div class="container">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <?php if ($abstracts):
@@ -17,28 +17,28 @@ if ($actions):
             $desc = $abstracts['additional_info'] ?? "";
             ?>
             <div class="w-full mx-auto">
-              <div class="thematic-action-card h-full bg-white py-6 px-2 sm:p-6 md:p-12 rounded-2xl shadow-sm border-0 flex flex-col">
-                <h4 class="font-bold mb-4 mt-0 text-blue-700">
+              <div class="bg-white border-t-4 border-red-700 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 h-full p-6 md:p-10 flex flex-col">
+                <h4 class="font-semibold text-2xl mb-4 mt-0 text-blue-700">
                   <?php echo esc_html($section_title ?: 'Submit an Abstract'); ?>
                 </h4>
                 <?php if (isset($abstracts['days_left'])): ?>
                   <div class="text-lg font-bold mb-4">
-                    Call for Abstract ends in <span class="bg-orange-500 text-white px-2 rounded-lg">
+                    Call for Abstract ends in <span class="bg-red-700 text-white px-3 py-0.5 rounded-full">
                       <?php echo $abstracts['days_left']; ?></span>
                     <?php echo _n('day', 'days', $abstracts['days_left']); ?>
                   </div>
                 <?php endif; ?>
-                <!-- <p class="text-xl font-semibold mb-2 grow">
+                <!-- <p class="text-xl font-semibold mb-2 flex-1">
                   <?php echo esc_html($title); ?>
                 </p> -->
                 <?php if ($desc): ?>
-                  <div class="text-base text-gray-500 grow">
+                  <div class="text-base text-gray-700 flex-1">
                     <?php echo wp_kses_post($desc); ?>
                   </div>
                 <?php endif; ?>
                 <?php if ($link): ?>
                   <a href="<?php echo esc_url($link['url']); ?>" target="<?php echo esc_attr($link['target'] ?: '_self'); ?>"
-                    class="btn btn-primary w-fit mt-6" download>
+                    class="btn btn-secondary w-fit mt-6" download>
                     <?php echo esc_html($link['title']); ?>
                   </a>
                 <?php endif; ?>
@@ -53,28 +53,28 @@ if ($actions):
             $desc = $posters['additional_info'] ?? "";
             ?>
             <div class="w-full mx-auto">
-              <div class="thematic-action-card h-full bg-white py-6 px-2 sm:p-6 md:p-12 rounded-2xl shadow-sm border-0 flex flex-col">
-                <h4 class="font-bold mb-4 mt-0 text-blue-700">
+              <div class="bg-white border-t-4 border-red-700 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 h-full p-6 md:p-10 flex flex-col">
+                <h4 class="font-semibold text-2xl mb-4 mt-0 text-blue-700">
                   <?php echo esc_html($section_title ?: 'Submit a Poster'); ?>
                 </h4>
                 <?php if (isset($posters['days_left'])): ?>
                   <div class="text-lg font-bold mb-4">
-                    Call for Posters ends in <span class="bg-orange-500 text-white px-2 rounded-lg">
+                    Call for Posters ends in <span class="bg-red-700 text-white px-3 py-0.5 rounded-full">
                       <?php echo $posters['days_left']; ?></span>
                     <?php echo _n('day', 'days', $posters['days_left']); ?>
                   </div>
                 <?php endif; ?>
-                <!-- <p class="text-xl font-semibold mb-2 grow">
+                <!-- <p class="text-xl font-semibold mb-2 flex-1">
                   <?php echo esc_html($title); ?>
                 </p> -->
                 <?php if ($desc): ?>
-                  <div class="text-base text-gray-500 grow">
+                  <div class="text-base text-gray-700 flex-1">
                     <?php echo wp_kses_post($desc); ?>
                   </div>
                 <?php endif; ?>
                 <?php if ($link): ?>
                   <a href="<?php echo esc_url($link['url']); ?>" target="<?php echo esc_attr($link['target'] ?: '_self'); ?>"
-                    class="btn btn-primary w-fit mt-6">
+                    class="btn btn-secondary w-fit mt-6">
                     <?php echo esc_html($link['title']); ?>
                   </a>
                 <?php endif; ?>

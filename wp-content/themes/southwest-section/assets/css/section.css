@@ -90,3 +90,7 @@ section.section section{
 	border: 0;
 	padding: 0;
 }
+
+section.event-sec:nth-of-type(odd){
+	background-color: var(--color-blue-50);
+}

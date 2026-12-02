@@ -90,18 +90,15 @@ jQuery(document).ready(function($) {
       var $wrapper = $(this);
       var $description = $wrapper.find(".event-description");
       var $button = $wrapper.find(".read-more-btn");
-      var collapsedHeight = 350;
-      if ($description[0].scrollHeight <= collapsedHeight) {
+      var collapsedClasses = "max-h-80 overflow-hidden";
+      if ($description[0].scrollHeight <= $description[0].clientHeight + 1) {
+         $description.removeClass(collapsedClasses);
          $button.hide();
          return;
       }
       $button.on("click", function () {
-         $description.toggleClass("expanded");
-         if ($description.hasClass("expanded")) {
-         $button.text("Read Less");
-         } else {
-         $button.text("Read More");
-         }
+         $description.toggleClass(collapsedClasses);
+         $button.text($description.hasClass("overflow-hidden") ? "Read More" : "Read Less");
       });
    });
 

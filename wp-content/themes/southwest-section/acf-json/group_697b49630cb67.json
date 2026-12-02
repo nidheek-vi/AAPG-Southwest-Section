@@ -1571,6 +1571,25 @@
                     "layout": "block",
                     "sub_fields": [
                         {
+                            "key": "field_lodg_v_img",
+                            "label": "Image",
+                            "name": "image",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "Optional photo of the lodging, shown beside its details.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "100",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "library": "all",
+                            "preview_size": "medium",
+                            "allow_in_bindings": 0
+                        },
+                        {
                             "key": "field_lodg_v_nm",
                             "label": "Venue Name",
                             "name": "venue_name",
@@ -1774,5 +1793,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1794991356
+    "modified": 1796213138
 }

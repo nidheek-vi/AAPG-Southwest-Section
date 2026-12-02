@@ -2,12 +2,15 @@
 <?php
 $lodging_section_title = get_field('lodging_section_title');
 if ($lodging_rows): ?>
-  <section class="section mask-curve mask-curve-2 event-sec" id="event-lodging">
+  <section class="section event-sec bg-gray-50" id="event-lodging">
     <div class="container">
-      <h3 class="text-center mt-2 mb-12">
-        <?php echo esc_html($lodging_section_title ?: 'Lodging'); ?>
-      </h3>
-      <div class="flex flex-col gap-12">
+      <div class="text-center mb-10">
+        <div class="kicker">Stay</div>
+        <h3 class="sub-title mt-0 mb-0">
+          <?php echo esc_html($lodging_section_title ?: 'Lodging'); ?>
+        </h3>
+      </div>
+      <div class="flex flex-col gap-8">
         <?php foreach ($lodging_rows as $index => $row):
           $info = $row['info'] ?? '';
           $link = $row['link'] ?? '';
@@ -19,7 +22,7 @@ if ($lodging_rows): ?>
           ?>
           <div>
             <?php if ($info || $link_url): ?>
-              <div class="lodging-info-box">
+              <div class="bg-white border-l-4 border-red-700 rounded-xl shadow-md p-6">
                 <?php if ($info): ?>
                   <div class="mb-4">
                     <?php echo wp_kses_post($info); ?>
@@ -28,7 +31,7 @@ if ($lodging_rows): ?>
 
                 <?php if ($link_url): ?>
                   <div>
-                    <a href="<?php echo esc_url($link_url); ?>" class="btn btn-primary rounded-full"
+                    <a href="<?php echo esc_url($link_url); ?>" class="btn btn-secondary w-fit"
                       target="<?php echo esc_attr($link_target); ?>" rel="noopener">
                       <?php echo esc_html($link_title); ?>
                     </a>
@@ -44,7 +47,10 @@ if ($lodging_rows): ?>
                   $phone = $lodging_location['phone_number'] ?? '';
                   $email = $lodging_location['email'] ?? '';
                   $website = $lodging_location['website'] ?? '';
-                  $image_url_full = '';
+                  $lodging_image = $lodging_location['image'] ?? '';
+                  $image_url_full = is_array($lodging_image)
+                    ? ($lodging_image['sizes']['large'] ?? $lodging_image['url'] ?? '')
+                    : (is_numeric($lodging_image) ? wp_get_attachment_image_url((int) $lodging_image, 'large') : (string) $lodging_image);
 
                   $address_parts = array_filter([
                     $address_group['address1'] ?? '',
@@ -57,24 +63,24 @@ if ($lodging_rows): ?>
                   $map_url = $lodging_location['directions_url'] ?? '';
                   ?>
 
-                  <div class="p-6 rounded-2xl shadow-sm border-0 mb-4">
+                  <div class="border border-gray-200 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 p-6 md:p-8 mb-4">
                     <div class="grid grid-cols-1 <?= $image_url_full ? 'md:grid-cols-12' : ''; ?> items-start">
                       <?php if ($image_url_full): ?>
                         <div class="text-center md:col-span-5 lg:col-span-4 md:pr-6 pb-6 md:pb-0">
                           <img src="<?php echo esc_url($image_url_full); ?>" alt="<?php echo esc_attr($location_title); ?>"
-                            class="rounded-2xl shadow-sm object-contain w-fit max-h-[300px] max-w-full">
+                            class="rounded-xl object-contain w-fit max-h-64 max-w-full">
                         </div>
                       <?php endif; ?>
                       <div class="<?= $image_url_full ? 'md:col-span-7 lg:col-span-8' : ''; ?>">
-                        <div class="location-details grow">
-                          <h2 class="text-2xl font-bold mb-4 mt-0">
+                        <div class="location-details flex-1">
+                          <h2 class="text-2xl font-semibold text-blue-700 mb-4 mt-0">
 
                             <?php echo esc_html($location_title); ?>
                           </h2>
                           <?php if ($full_address): ?>
                             <div class="flex items-start mb-4">
                               <div class="shrink-0">
-                                <i class="fa-light fa-location-dot text-xl text-orange-500 mt-1"></i>
+                                <i class="fa-light fa-location-dot text-xl text-red-700 mt-1"></i>
                               </div>
                               <div class="ml-2">
                                 <p class="text-base mb-0"><?php echo esc_html($full_address); ?></p>
@@ -84,17 +90,17 @@ if ($lodging_rows): ?>
                           <div class="flex flex-wrap gap-4 mb-2">
                             <?php if ($phone): ?>
                               <div class="flex items-center">
-                                <i class="fa-light fa-phone text-lg text-orange-500 mr-2"></i>
-                                <a href="tel:<?php echo esc_attr($phone); ?>" class="font-medium no-underline hover:text-orange-500">
+                                <i class="fa-light fa-phone text-lg text-red-700 mr-2"></i>
+                                <a href="tel:<?php echo esc_attr($phone); ?>" class="font-medium no-underline hover:text-red-700">
                                   <?php echo esc_html($phone); ?>
                                 </a>
                               </div>
                             <?php endif; ?>
                             <?php if ($email): ?>
                               <div class="flex items-center">
-                                <i class="fa-light fa-envelope text-lg text-orange-500 mr-2"></i>
+                                <i class="fa-light fa-envelope text-lg text-red-700 mr-2"></i>
                                 <a href="mailto:<?php echo esc_attr($email); ?>"
-                                  class="font-medium no-underline hover:text-orange-500">
+                                  class="font-medium no-underline hover:text-red-700">
                                   <?php echo esc_html($email); ?>
                                 </a>
                               </div>
@@ -102,9 +108,9 @@ if ($lodging_rows): ?>
                           </div>
                           <?php if ($website): ?>
                             <div class="flex items-baseline mb-4">
-                              <i class="fa-light fa-globe text-lg text-orange-500 mr-2"></i>
+                              <i class="fa-light fa-globe text-lg text-red-700 mr-2"></i>
                               <a href="<?php echo esc_url($website); ?>" target="_blank"
-                                class="font-medium no-underline hover:text-orange-500 break-words">
+                                class="font-medium no-underline hover:text-red-700 break-words">
                                 <?php echo esc_html($website); ?>
                               </a>
                             </div>
@@ -113,7 +119,7 @@ if ($lodging_rows): ?>
 
                         <?php if ($map_url): ?>
                           <div class="mt-auto">
-                            <a href="<?php echo esc_url($map_url); ?>" target="_blank" class="btn bg-orange-500 text-white hover:bg-orange-600 rounded-full">
+                            <a href="<?php echo esc_url($map_url); ?>" target="_blank" class="btn btn-primary w-fit">
                               Get Directions <i class="fa-light fa-arrow-up-right-from-square ml-2"></i>
                             </a>
                           </div>

@@ -3,13 +3,14 @@ $sponsor_section_title = get_field('sponsor_section_title');
 $support_sponsor_section_title = get_field('support_sponsor_section_title');
 if (!empty($sponsors) || !empty($support_sponsors)):
   ?>
-  <section class="section mask-curve mask-curve-4 sponsors-design event-sec" id="event-sponsors">
+  <section class="section sponsors-design event-sec" id="event-sponsors">
     <div class="container">
       <div class="sponsors-section">
         <?php if($sponsor_section_title):?>
-        <h3 class="font-medium text-center mt-2 mb-6">
+        <div class="text-center"><div class="kicker">Thank You</div>
+        <h3 class="sub-title mt-0 mb-0">
           <?php echo esc_html($sponsor_section_title); ?>
-        </h3>
+        </h3></div>
         <?php endif;?>
         <?php if (!empty($sponsors)):
           // Group sponsors by logo_width so same-size logos share one row
@@ -37,7 +38,7 @@ if (!empty($sponsors) || !empty($support_sponsors)):
           ?>
 
           <?php foreach ($grouped_by_width as $logo_width => $items): ?>
-            <div class="sponsor-grid mt-12">
+            <div class="flex flex-wrap justify-center items-start gap-8 mt-12">
               <?php foreach ($items as $item):
                 $sponsor_id = $item['post']->ID;
                 $title = get_the_title($sponsor_id);
@@ -48,16 +49,16 @@ if (!empty($sponsors) || !empty($support_sponsors)):
                 ?>
                 <div class="flex flex-col items-center gap-4 max-w-full">
                   <?php if ($sponsor_url): ?>
-                    <a href="<?php echo esc_url($sponsor_url); ?>" target="_blank" class="sponsor-card max-w-full max-h-[200px]"
+                    <a href="<?php echo esc_url($sponsor_url); ?>" target="_blank" class="flex items-center justify-center bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-lg transition-all duration-300 max-w-full max-h-48"
                       style="width:<?php echo esc_attr($w); ?>px">
                     <?php else: ?>
-                      <div class="sponsor-card max-w-full max-h-[200px]" style="width:<?php echo esc_attr($w); ?>px">
+                      <div class="flex items-center justify-center bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-lg transition-all duration-300 max-w-full max-h-48" style="width:<?php echo esc_attr($w); ?>px">
                       <?php endif; ?>
 
                       <?php if ($logo): ?>
                         <img src="<?php echo esc_url($logo); ?>" alt="<?php echo esc_attr($title); ?>" loading="lazy">
                       <?php else: ?>
-                        <div class="sponsor-initials text-blue-900 font-bold text-xl font-medium my-0 text-orange-500">
+                        <div class="py-6 font-bold text-xl my-0 text-red-700">
                           <?php
                           $initials = '';
                           $words = preg_split('/\s+/', $title);
@@ -74,7 +75,7 @@ if (!empty($sponsors) || !empty($support_sponsors)):
                   <?php else: ?>
                   </div>
                 <?php endif; ?>
-                <p class="m-0 break-words text-center" style="width:<?php echo esc_attr($w); ?>px">
+                <p class="text-sm font-bold uppercase tracking-wide text-gray-600 m-0 break-words text-center" style="width:<?php echo esc_attr($w); ?>px">
                   <?php echo esc_html($level); ?>
                 </p>
               </div>
@@ -84,10 +85,10 @@ if (!empty($sponsors) || !empty($support_sponsors)):
       <?php endif; ?>
       <?php if (!empty($support_sponsors)): ?>
         <div class="mt-12">
-          <h2 class="font-medium mt-2 text-center mb-12 pt-12">
+          <h3 class="sub-title text-center mt-2 mb-8 pt-12">
             <?php echo esc_html($support_sponsor_section_title ?: 'With Support From'); ?>
-          </h2>
-          <div class="sponsor-grid">
+          </h3>
+          <div class="flex flex-wrap justify-center items-start gap-8">
             <?php foreach ($support_sponsors as $support_sponsor):
               $support_sponsor_subtitle = $support_sponsor['subtitle'];
               $support_sponsor_id = $support_sponsor['sponsor']->ID;
@@ -97,14 +98,14 @@ if (!empty($sponsors) || !empty($support_sponsors)):
               ?>
               <div class="flex flex-col items-center gap-4">
                 <?php if ($sponsor_url): ?>
-                  <a href="<?php echo esc_url($sponsor_url); ?>" target="_blank" class="sponsor-card max" style="width: 200px;">
+                  <a href="<?php echo esc_url($sponsor_url); ?>" target="_blank" class="flex items-center justify-center bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-lg transition-all duration-300" style="width: 200px;">
                   <?php else: ?>
-                    <div class="sponsor-card" style="width: 200px;">
+                    <div class="flex items-center justify-center bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-lg transition-all duration-300" style="width: 200px;">
                     <?php endif; ?>
                     <?php if ($logo): ?>
                       <img src="<?php echo esc_url($logo); ?>" alt="<?php echo esc_attr($title); ?>" loading="lazy">
                     <?php else: ?>
-                      <div class="sponsor-initials text-blue-900 font-bold text-xl font-medium my-0 text-orange-500">
+                      <div class="py-6 font-bold text-xl my-0 text-red-700">
                         <?php
                         $initials = '';
                         $words = preg_split('/\s+/', $title);
@@ -121,7 +122,7 @@ if (!empty($sponsors) || !empty($support_sponsors)):
                 </div>
               <?php endif; ?>
               <?php if ($support_sponsor_subtitle): ?>
-                <p class="m-0 break-words text-center" style="width: 200px;">
+                <p class="text-sm font-bold uppercase tracking-wide text-gray-600 m-0 break-words text-center" style="width: 200px;">
                   <?php echo esc_html($support_sponsor_subtitle); ?>
                 </p>
               <?php endif; ?>

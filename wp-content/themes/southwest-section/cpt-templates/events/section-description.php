@@ -4,21 +4,22 @@ $form = get_field('form');
 ?>
 
 <?php if (!empty($event_description)): ?>
-  <section class="section mask-curve mask-curve-2 event-sec">
+  <section class="section event-sec" id="event-about">
     <div class="container">
+      <h3 class="sub-title mt-0 mb-0">About Event</h3>
       <?php if ($disable_read_more): ?>
 
-        <div class="event-description md:pt-12" id="eventDescription">
+        <div class="event-description text-lg text-gray-800" id="eventDescription">
           <?php echo wp_kses_post($event_description); ?>
         </div>
 
       <?php else: ?>
-        <div class="event-description-wrapper md:pt-12">
-          <div class="event-description" id="eventDescription">
+        <div class="event-description-wrapper">
+          <div class="event-description text-lg text-gray-800 max-h-60 overflow-hidden" id="eventDescription">
             <?php echo wp_kses_post($event_description); ?>
           </div>
 
-          <button class="read-more-btn" type="button">
+          <button class="read-more-btn mt-4 font-semibold text-blue-700 hover:text-red-700 underline bg-transparent border-0 cursor-pointer" type="button">
             Read More
           </button>
         </div>
