@@ -13,3 +13,5 @@ add_action('after_setup_theme', 'aapg_es_setup');
 require get_template_directory() . '/inc/assets.php';
 
 require get_template_directory() . '/blocks/init.php';
+
+require get_template_directory() . '/cpts/init.php';
