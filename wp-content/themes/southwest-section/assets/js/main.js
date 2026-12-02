@@ -122,6 +122,31 @@ jQuery(document).ready(function($) {
       });
    });
 
+   // Generic tabs: [data-tabs] > button[data-tab=ID] controls [data-tab-panel]#ID.
+   $('[data-tabs]').each(function() {
+      const $root = $(this);
+      const $tabs = $root.find('[data-tab]');
+      const $panels = $root.find('[data-tab-panel]');
+
+      function open($tab) {
+         $tabs.each(function() {
+            const $t = $(this);
+            $t.removeClass($t.data('on')).addClass($t.data('off')).attr('aria-selected', 'false');
+         });
+         $tab.removeClass($tab.data('off')).addClass($tab.data('on')).attr('aria-selected', 'true');
+         $panels.addClass('hidden').filter('#' + $tab.data('tab')).removeClass('hidden');
+      }
+
+      $tabs.on('click', function() { open($(this)); });
+      $tabs.on('keydown', function(e) {
+         const next = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+         if (!next) return;
+         e.preventDefault();
+         const $t = $tabs.eq(($tabs.index(this) + next + $tabs.length) % $tabs.length).trigger('focus');
+         open($t);
+      });
+   });
+
    // Member Societies: tabs on desktop, accordion on mobile
    $('[data-member-societies]').each(function() {
       const $root = $(this);
