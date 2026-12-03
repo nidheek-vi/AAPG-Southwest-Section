@@ -94,3 +94,126 @@ section.section section{
 section.event-sec:nth-of-type(odd){
 	background-color: var(--color-yellow-50);
 }
+/* Event Photos lightbox */
+.ep-lightbox {
+	position: fixed;
+	inset: 0;
+	z-index: 9999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 3.5rem 4rem;
+	background: rgba(0, 20, 61, 0.94);
+}
+.ep-lightbox.hidden { display: none; }
+.ep-lb-figure { margin: 0; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; align-items: center; }
+.ep-lb-figure img { max-width: 100%; max-height: calc(100vh - 11rem); object-fit: contain; border-radius: 0.5rem; }
+.ep-lb-figure figcaption { color: #fff; margin-top: 0.75rem; text-align: center; font-size: 0.95rem; }
+.ep-lb-figure figcaption:empty { display: none; }
+.ep-lb-btn {
+	position: absolute;
+	width: 2.75rem;
+	height: 2.75rem;
+	border-radius: 9999px;
+	border: 0;
+	background: rgba(255, 255, 255, 0.15);
+	color: #fff;
+	cursor: pointer;
+	transition: background 0.2s;
+}
+.ep-lb-btn:hover, .ep-lb-btn:focus-visible { background: #f47920; }
+.ep-lb-close { top: 1rem; right: 1rem; }
+.ep-lb-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+.ep-lb-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+.ep-lb-count { position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%); color: #fff; font-size: 0.875rem; }
+@media (max-width: 640px) {
+	.ep-lightbox { padding: 3.5rem 0.5rem; }
+	.ep-lb-prev, .ep-lb-next { top: auto; bottom: 0.75rem; transform: none; }
+	.ep-lb-prev { left: 1rem; }
+	.ep-lb-next { right: 1rem; }
+}
+
+/* Event Photos: year headings + album cards */
+.ep-year { margin-bottom: 3rem; }
+.ep-year:last-of-type { margin-bottom: 0; }
+.ep-year-title {
+	display: flex;
+	align-items: center;
+	gap: 1.25rem;
+	margin: 0 0 1.5rem;
+	font-size: 2.5rem;
+	font-weight: 800;
+	line-height: 1;
+	color: #022c50;
+}
+.ep-year-title::after {
+	content: "";
+	flex: 1;
+	height: 1px;
+	background: linear-gradient(to right, #b4541a, rgba(180, 84, 26, 0));
+}
+.ep-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	background: #fff;
+	border-radius: 0.5rem;
+	overflow: hidden;
+	box-shadow: 0 4px 16px rgba(2, 44, 80, 0.08);
+	cursor: pointer;
+	transition: box-shadow 0.3s, transform 0.3s;
+}
+.ep-card:hover { box-shadow: 0 12px 28px rgba(2, 44, 80, 0.18); transform: translateY(-3px); }
+.ep-cover { position: relative; aspect-ratio: 4 / 3; background: #022c50; overflow: hidden; }
+.ep-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.ep-card:hover .ep-cover img { transform: scale(1.05); }
+.ep-count {
+	position: absolute;
+	right: 0.75rem;
+	bottom: 0.75rem;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.3rem 0.75rem;
+	border-radius: 9999px;
+	background: rgba(2, 44, 80, 0.85);
+	color: #fff;
+	font-size: 0.875rem;
+	font-weight: 700;
+}
+.ep-body { display: flex; flex-direction: column; flex: 1; padding: 1.5rem; }
+.ep-title { margin: 0 0 0.75rem; font-size: 1.25rem; font-weight: 700; line-height: 1.3; color: #022c50; }
+.ep-open { all: unset; cursor: pointer; }
+.ep-open:focus-visible { outline: 2px solid #f47920; outline-offset: 4px; }
+.ep-desc { margin: 0 0 0.5rem; font-size: 0.9rem; line-height: 1.6; color: #4b5563; }
+.ep-desc.is-clamped { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ep-more {
+	align-self: flex-start;
+	margin-bottom: 0.5rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: #022c50;
+	text-decoration: underline;
+	cursor: pointer;
+	position: relative;
+	z-index: 1;
+}
+.ep-more[hidden] { display: none; }
+.ep-link { margin-top: auto; padding-top: 0.75rem; font-weight: 700; font-size: 0.9rem; color: #b4541a; }
+.ep-link i { transition: transform 0.2s; }
+.ep-card:hover .ep-link i { transform: translateX(4px); }
+.ep-lb-title {
+	position: absolute;
+	top: 1.1rem;
+	left: 1.5rem;
+	right: 5rem;
+	color: #fff;
+	font-weight: 700;
+	font-size: 1.1rem;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
