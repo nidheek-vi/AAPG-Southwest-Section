@@ -6,6 +6,7 @@ $title = get_field('title');
 $description = get_field('description');
 $only_calendar = get_field('only_calendar_events');
 $only_calendar = ($only_calendar === null || $only_calendar === '') ? true : (bool) $only_calendar;
+$list_view = (bool) get_field('list_view');
 $empty_message = get_field('empty_message') ?: 'No events to display.';
 
 $events_query = new WP_Query(array(
@@ -96,14 +97,72 @@ unset($months);
 
 $has_events = !empty($years) || !empty($undated);
 $uid = 'ec-' . wp_unique_id();
+$list_class = $list_view ? 'flex flex-col gap-6' : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
 
 /**
  * Render a single event row.
  */
-$render_event = function ($event) {
+$render_event = function ($event) use ($list_view) {
     $post = $event['post'];
     $start = $event['start'];
     $place = $event['city'] ?: $event['location'];
+    if ($list_view) {
+        ?>
+    <a href="<?php echo esc_url(get_permalink($post)); ?>" target="_blank" class="flex flex-col sm:flex-row bg-white border border-gray-200 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300">
+        <div class="relative h-48 sm:h-auto sm:w-64 lg:w-72 bg-blue-700 shrink-0">
+            <?php if ($event['image']): ?>
+                <img class="w-full h-full object-cover sm:absolute sm:inset-0" src="<?php echo esc_url($event['image']); ?>" alt="" loading="lazy">
+            <?php else: ?>
+                <div class="w-full h-full flex items-center justify-center text-blue-400 text-6xl sm:absolute sm:inset-0">
+                    <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                </div>
+            <?php endif; ?>
+            <?php if ($start): ?>
+                <div class="absolute top-3 left-3 flex flex-col items-center justify-center w-14 py-1 rounded-lg bg-white text-blue-700 leading-none shadow-md" aria-hidden="true">
+                    <span class="text-2xl font-bold"><?php echo esc_html($start->format('j')); ?></span>
+                    <span class="text-xs font-semibold uppercase text-yellow-600"><?php echo esc_html($start->format('M')); ?></span>
+                </div>
+            <?php endif; ?>
+        </div>
+        <div class="flex flex-col flex-1 p-5">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+                <?php if ($event['status']): ?>
+                    <span class="px-3 py-1 rounded-full bg-yellow-600 text-white text-xs font-semibold"><?php echo esc_html($event['status']); ?></span>
+                <?php endif; ?>
+                <?php if ($event['mode']): ?>
+                    <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-semibold uppercase">
+                        <i class="fa-solid <?php echo $event['mode'] === 'Virtual Event' ? 'fa-video' : 'fa-users'; ?> mr-1" aria-hidden="true"></i><?php echo esc_html($event['mode']); ?>
+                    </span>
+                <?php endif; ?>
+                <?php if ($event['reg_open']): ?>
+                    <span class="px-3 py-1 rounded-full bg-green-100 text-green-800 text-xs font-semibold uppercase">
+                        <i class="fa-solid fa-circle-check mr-1" aria-hidden="true"></i><?php esc_html_e('Registration open'); ?>
+                    </span>
+                <?php endif; ?>
+            </div>
+            <h4 class="text-blue-800 text-xl font-semibold mt-0 mb-2"><?php echo esc_html(get_the_title($post)); ?></h4>
+            <?php if ($event['subtitle']): ?>
+                <p class="text-gray-600 text-sm mt-0 mb-4 line-clamp-3"><?php echo esc_html($event['subtitle']); ?></p>
+            <?php endif; ?>
+            <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-700 mt-auto">
+                <?php if ($event['range']): ?>
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-calendar-days text-yellow-600" aria-hidden="true"></i><?php echo esc_html($event['range']); ?></span>
+                <?php endif; ?>
+                <?php if ($place): ?>
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-yellow-600" aria-hidden="true"></i><?php echo esc_html($place); ?></span>
+                <?php endif; ?>
+            </div>
+            <div class="mt-4 pt-3 border-t border-gray-200">
+                <span class="inline-flex items-center gap-2 text-sm font-semibold text-blue-700">
+                    <?php esc_html_e('View details'); ?>
+                    <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
+                </span>
+            </div>
+        </div>
+    </a>
+        <?php
+        return;
+    }
     ?>
     <a href="<?php echo esc_url(get_permalink($post)); ?>" target="_blank" class="flex flex-col h-full bg-white border border-gray-200 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300">
         <div class="relative h-48 bg-blue-700 shrink-0">
@@ -213,7 +272,7 @@ $render_event = function ($event) {
                 <?php foreach ($years as $year => $months): ?>
                     <?php $year_events = array_merge(...array_values($months)); ?>
                     <div id="<?php echo esc_attr("$uid-$year"); ?>" role="tabpanel" data-tab-panel class="<?php echo array_key_first($years) === $year ? '' : 'hidden'; ?>">
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="<?php echo esc_attr($list_class); ?>">
                             <?php foreach ($year_events as $event) { $render_event($event); } ?>
                         </div>
                     </div>
@@ -221,7 +280,7 @@ $render_event = function ($event) {
 
                 <?php if (!empty($undated)): ?>
                     <div id="<?php echo esc_attr("$uid-tba"); ?>" role="tabpanel" data-tab-panel class="<?php echo empty($years) ? '' : 'hidden'; ?>">
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="<?php echo esc_attr($list_class); ?>">
                             <?php foreach ($undated as $event) { $render_event($event); } ?>
                         </div>
                     </div>

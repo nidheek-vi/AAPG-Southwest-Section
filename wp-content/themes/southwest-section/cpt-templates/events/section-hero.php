@@ -3,7 +3,7 @@
 <section class="section left-img-hero full-banner bg-overlay<?php echo !empty($banner_image) ? ' has-bg-image' : ''; ?> text-white flex items-center relative"
   <?php if (!empty($banner_image)): ?> style="background-image: url('<?php echo esc_url($banner_image); ?>');" <?php endif; ?>>
   <div class="container relative z-10 px-3">
-    <div class="text-center flex flex-col items-center gap-4 max-w-4xl mx-auto">
+    <div class="text-center flex flex-col items-center gap-4">
       <?php if (!empty($event_date_range)): ?>
         <div class="bg-blue-700 border border-blue-400 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 rounded-full px-6 py-3 mt-2">
           <?php if (!empty($event_date_range)): ?>
@@ -19,7 +19,7 @@
       </h1>
 
       <?php if (!empty($event_subtitle)): ?>
-        <div class="mx-auto text-lg lg:text-xl text-gray-100 max-w-3xl">
+        <div class="mx-auto text-lg lg:text-xl text-gray-100 max-w-6xl">
           <?php echo wp_kses_post($event_subtitle); ?>
         </div>
       <?php endif; ?>

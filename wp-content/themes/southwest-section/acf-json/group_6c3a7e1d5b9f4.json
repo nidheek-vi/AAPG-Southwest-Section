@@ -70,20 +70,41 @@
             "name": "only_calendar_events",
             "aria-label": "",
             "type": "true_false",
-            "instructions": "On: list only events with \u201cDisplay in Calendar\u201d ticked. Off: list every published event.",
+            "instructions": "",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "",
+                "width": "30",
                 "class": "",
                 "id": ""
             },
             "message": "",
             "default_value": 1,
             "allow_in_bindings": 0,
-            "ui": 1,
             "ui_on_text": "Yes",
-            "ui_off_text": "No"
+            "ui_off_text": "No",
+            "ui": 1
+        },
+        {
+            "key": "field_6b11414318267",
+            "label": "List View",
+            "name": "list_view",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "30",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "allow_in_bindings": 0,
+            "ui": 0,
+            "ui_on_text": "",
+            "ui_off_text": ""
         },
         {
             "key": "field_6c3a7e1d5b006",
@@ -91,11 +112,11 @@
             "name": "empty_message",
             "aria-label": "",
             "type": "text",
-            "instructions": "Shown when there are no events.",
+            "instructions": "",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "",
+                "width": "40",
                 "class": "",
                 "id": ""
             },
@@ -112,7 +133,7 @@
             {
                 "param": "block",
                 "operator": "==",
-                "value": "acf/events-calendar"
+                "value": "acf\/events-calendar"
             }
         ]
     ],
@@ -124,5 +145,9 @@
     "hide_on_screen": "",
     "active": true,
     "description": "",
-    "show_in_rest": 0
+    "show_in_rest": 0,
+    "display_title": "",
+    "enable_acf_abilities": 1,
+    "ai_description": "",
+    "modified": 1796292989
 }
