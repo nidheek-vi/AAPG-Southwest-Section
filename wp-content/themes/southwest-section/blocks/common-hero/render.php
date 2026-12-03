@@ -72,7 +72,7 @@ if (!empty($styles)) {
                                 <?php echo wp_kses_post($description); ?>
                             </div>
                         <?php else: ?>
-                            <div class="text-base md:text-lg max-w-6xl mb-5 <?php echo esc_attr($center_text ? 'text-center' : 'text-left'); ?>">
+                            <div class="text-base md:text-lg max-w-6xl mb-5 <?php echo esc_attr($center_text ? 'text-center mx-auto' : 'text-left'); ?>">
                                 <?php echo wp_kses_post($description); ?>
                             </div>
                         <?php endif; ?>

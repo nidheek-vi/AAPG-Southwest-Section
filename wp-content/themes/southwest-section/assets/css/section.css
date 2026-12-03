@@ -92,5 +92,5 @@ section.section section{
 }
 
 section.event-sec:nth-of-type(odd){
-	background-color: var(--color-blue-50);
+	background-color: var(--color-yellow-50);
 }
