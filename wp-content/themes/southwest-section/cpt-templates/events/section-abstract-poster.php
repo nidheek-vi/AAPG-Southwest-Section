@@ -17,13 +17,13 @@ if ($actions):
             $desc = $abstracts['additional_info'] ?? "";
             ?>
             <div class="w-full mx-auto">
-              <div class="bg-white border-t-4 border-red-700 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 h-full p-6 md:p-10 flex flex-col">
+              <div class="bg-white border-t-4 border-yellow-600 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 h-full p-6 md:p-10 flex flex-col">
                 <h4 class="font-semibold text-2xl mb-4 mt-0 text-blue-700">
                   <?php echo esc_html($section_title ?: 'Submit an Abstract'); ?>
                 </h4>
                 <?php if (isset($abstracts['days_left'])): ?>
                   <div class="text-lg font-bold mb-4">
-                    Call for Abstract ends in <span class="bg-red-700 text-white px-3 py-0.5 rounded-full">
+                    Call for Abstract ends in <span class="bg-yellow-600 text-white px-3 py-0.5 rounded-full">
                       <?php echo $abstracts['days_left']; ?></span>
                     <?php echo _n('day', 'days', $abstracts['days_left']); ?>
                   </div>
@@ -53,13 +53,13 @@ if ($actions):
             $desc = $posters['additional_info'] ?? "";
             ?>
             <div class="w-full mx-auto">
-              <div class="bg-white border-t-4 border-red-700 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 h-full p-6 md:p-10 flex flex-col">
+              <div class="bg-white border-t-4 border-yellow-600 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 h-full p-6 md:p-10 flex flex-col">
                 <h4 class="font-semibold text-2xl mb-4 mt-0 text-blue-700">
                   <?php echo esc_html($section_title ?: 'Submit a Poster'); ?>
                 </h4>
                 <?php if (isset($posters['days_left'])): ?>
                   <div class="text-lg font-bold mb-4">
-                    Call for Posters ends in <span class="bg-red-700 text-white px-3 py-0.5 rounded-full">
+                    Call for Posters ends in <span class="bg-yellow-600 text-white px-3 py-0.5 rounded-full">
                       <?php echo $posters['days_left']; ?></span>
                     <?php echo _n('day', 'days', $posters['days_left']); ?>
                   </div>

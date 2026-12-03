@@ -19,7 +19,7 @@ $form = get_field('form');
             <?php echo wp_kses_post($event_description); ?>
           </div>
 
-          <button class="read-more-btn mt-4 font-semibold text-blue-700 hover:text-red-700 underline bg-transparent border-0 cursor-pointer" type="button">
+          <button class="read-more-btn mt-4 font-semibold text-blue-700 hover:text-yellow-600 underline bg-transparent border-0 cursor-pointer" type="button">
             Read More
           </button>
         </div>

@@ -28,7 +28,7 @@ $initials = function ($name) {
 $block_id = !empty($block['anchor']) ? $block['anchor'] : 'member-societies-' . wp_unique_id();
 ?>
 
-<section class="section bg-gradient-to-br from-red-50 bg-pink-100 member-societies"  id="<?php echo esc_attr($block_id); ?>" data-member-societies>
+<section class="section bg-gradient-to-br from-yellow-50 bg-yellow-50 member-societies"  id="<?php echo esc_attr($block_id); ?>" data-member-societies>
     <!-- Tabs + content -->
     <div class="container">
         <?php if($title):?>
@@ -42,7 +42,7 @@ $block_id = !empty($block['anchor']) ? $block['anchor'] : 'member-societies-' . 
                     <?php foreach ($societies as $i => $s) :
                         $logo = $s['logo'] ?? null; ?>
                         <li class="shrink-0-fix">
-                            <button type="button" role="tab" class="ms-tab hover:bg-red-50 w-full flex items-center gap-3 p-2 rounded-lg text-left <?php echo $i ? '' : 'is-active'; ?>"
+                            <button type="button" role="tab" class="ms-tab hover:bg-yellow-50 w-full flex items-center gap-3 p-2 rounded-lg text-left <?php echo $i ? '' : 'is-active'; ?>"
                                 data-ms-tab="<?php echo (int) $i; ?>" aria-selected="<?php echo $i ? 'false' : 'true'; ?>">
                                 <span class="ms-tab-icon w-8 h-8 rounded-full flex items-center justify-center overflow-hidden bg-gray-100 text-gray-800">
                                     <?php if (!empty($logo['url'])) : ?>
@@ -117,10 +117,10 @@ $block_id = !empty($block['anchor']) ? $block['anchor'] : 'member-societies-' . 
                             </div>
                     <div role="tabpanel" class="bg-white lg:bg-transparent lg:p-0 p-3 rounded-b-2xl pt-0">
                         <div class="bg-white rounded-b-xl shadow-sm p-3 lg:p-6 xl:p-8 mb-8">
-                            <div class="text-lg xl:text-xl font-bold uppercase tracking-wide text-red-700 mb-3">About the Society</div>
+                            <div class="text-lg xl:text-xl font-bold uppercase tracking-wide text-yellow-600 mb-3">About the Society</div>
                             <div class="text-sm lg:text-base text-gray-800 mb-5"><?php echo wp_kses_post($s['about'] ?? ''); ?></div>
                             <?php if (!empty($website['url'])) : ?>
-                                <a class="text-sm font-bold text-red-700 underline" href="<?php echo esc_url($website['url']); ?>" target="<?php echo esc_attr($website['target'] ?: '_blank'); ?>" rel="noopener">
+                                <a class="text-sm font-bold text-yellow-600 underline" href="<?php echo esc_url($website['url']); ?>" target="<?php echo esc_attr($website['target'] ?: '_blank'); ?>" rel="noopener">
                                     Our Web Site <i class="fa-solid fa-arrow-up-right text-xs" aria-hidden="true"></i>
                                 </a>
                             <?php endif; ?>
@@ -138,7 +138,7 @@ $block_id = !empty($block['anchor']) ? $block['anchor'] : 'member-societies-' . 
                                     <div class="ms-officer flex gap-3 bg-white rounded-lg shadow-sm p-4">
                                         <span class="ms-avatar w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold text-white"><?php echo esc_html($initials($name)); ?></span>
                                         <span class="leading-tight min-w-0">
-                                            <div class="font-bold uppercase text-red-700"><?php echo esc_html($name); ?></div>
+                                            <div class="font-bold uppercase text-yellow-600"><?php echo esc_html($name); ?></div>
                                             <div class="text-sm font-bold"><?php echo esc_html($o['role'] ?? ''); ?></div>
                                             <div class="text-sm text-gray-700"><?php echo esc_html($o['company'] ?? ''); ?></div>
                                         </span>

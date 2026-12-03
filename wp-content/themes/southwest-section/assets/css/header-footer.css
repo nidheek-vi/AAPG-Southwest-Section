@@ -20,24 +20,24 @@ header .header-box nav .logo-list, header .toggle-btn{
   display: none;
 }
 header .nav-list > a.is-current{
-  color: var(--color-red-700);
-  /* border-bottom: 2px solid var(--color-red-700); */
+  color: var(--color-yellow-600);
+  /* border-bottom: 2px solid var(--color-yellow-600); */
 }
 header .nav-list > a.is-current::after{
   display: none;
 }
 header .dropdown.is-current .dropdown-label{
-  color: var(--color-red-700);
-  /* border-bottom: 2px solid var(--color-red-700); */
+  color: var(--color-yellow-600);
+  /* border-bottom: 2px solid var(--color-yellow-600); */
 }
 header .dropdown .dropdown-menu li a.is-current{
-  color: var(--color-red-700);
+  color: var(--color-yellow-600);
 }
 header .header-box nav ul.dropdown-menu li a:hover{
-  color: var(--color-red-700);
+  color: var(--color-yellow-600);
 }
 header .header-box nav ul.dropdown-menu li a:hover .dot{
-  background-color: var(--color-red-700);
+  background-color: var(--color-yellow-600);
   transition: all 0.3s ease;
 }
 header .main-logo{
@@ -73,7 +73,7 @@ header .dropdown.is-active .dropdown-label i{
   transform: rotate(180deg);
 }
 header .dropdown .dropdown-label:hover{
-  color: var(--color-red-700);
+  color: var(--color-yellow-600);
 }
 header .dropdown .dropdown-menu {
   position: absolute;

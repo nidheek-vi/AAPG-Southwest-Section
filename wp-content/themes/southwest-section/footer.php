@@ -21,7 +21,7 @@
                                     <?php $col_link = get_sub_field( 'link' ); ?>
                                     <?php if ( $col_link ) : ?>
                                         <li>
-                                            <a class="hover:text-red-700 transition-all text-white" href="<?php echo esc_url( $col_link['url'] ); ?>" target="<?php echo esc_attr( $col_link['target'] ?: '_self' ); ?>">
+                                            <a class="hover:text-yellow-600 transition-all text-white" href="<?php echo esc_url( $col_link['url'] ); ?>" target="<?php echo esc_attr( $col_link['target'] ?: '_self' ); ?>">
                                                 <?php echo esc_html( $col_link['title'] ); ?>
                                             </a>
                                         </li>

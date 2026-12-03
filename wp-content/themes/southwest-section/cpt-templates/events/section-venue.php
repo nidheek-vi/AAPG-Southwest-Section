@@ -24,9 +24,9 @@ if ($venue_name || $full_address || $phone || $email || $website): ?>
         $cards = [
           ['Venue', 'fa-building', $venue_name ? esc_html($venue_name) : ''],
           ['Address', 'fa-location-dot', $full_address ? esc_html($full_address) : ''],
-          ['Phone', 'fa-phone', $phone ? '<a class="text-blue-400 hover:text-red-700" href="tel:' . esc_attr($phone) . '">' . esc_html($phone) . '</a>' : ''],
-          ['Email', 'fa-envelope', $email ? '<a class="text-blue-400 hover:text-red-700" href="mailto:' . esc_attr($email) . '">' . esc_html($email) . '</a>' : ''],
-          ['Website', 'fa-globe', $website ? '<a href="' . esc_url($website) . '" class="inline-block break-words text-blue-400 hover:text-red-700" target="_blank" rel="noopener">' . esc_html($website) . '</a>' : ''],
+          ['Phone', 'fa-phone', $phone ? '<a class="text-blue-400 hover:text-yellow-600" href="tel:' . esc_attr($phone) . '">' . esc_html($phone) . '</a>' : ''],
+          ['Email', 'fa-envelope', $email ? '<a class="text-blue-400 hover:text-yellow-600" href="mailto:' . esc_attr($email) . '">' . esc_html($email) . '</a>' : ''],
+          ['Website', 'fa-globe', $website ? '<a href="' . esc_url($website) . '" class="inline-block break-words text-blue-400 hover:text-yellow-600" target="_blank" rel="noopener">' . esc_html($website) . '</a>' : ''],
         ];
         foreach ($cards as [$label, $icon, $content]):
           if (!$content) continue; ?>

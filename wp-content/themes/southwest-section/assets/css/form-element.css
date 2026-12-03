@@ -10,7 +10,7 @@
 }
 .member-societies .ms-item.is-open .ms-acc-head {
   color: #fff; border-radius: .75rem .75rem 0 0;
-  background: linear-gradient(90deg, var(--color-red-700), #0b1a4a);
+  background: linear-gradient(90deg, var(--color-yellow-600), #0b1a4a);
 }
 .member-societies .ms-item.is-open .ms-tab-icon { background: rgba(255, 255, 255, .85); }
 .member-societies .ms-item.is-open .ms-tab-sub { color: rgba(255, 255, 255, .75); }
@@ -36,10 +36,10 @@
 .member-societies .ms-tab-sub { color: #777; }
 .member-societies .ms-tab.is-active {
   color: #fff;
-  background: linear-gradient(90deg, var(--color-red-700), #0b1a4a);
+  background: var(--color-yellow-600);
 }
 .member-societies .ms-tab.is-active .ms-tab-icon { background: rgba(255, 255, 255, .85); }
 .member-societies .ms-tab.is-active .ms-tab-sub { color: rgba(255, 255, 255, .75); }
 .member-societies .shrink-0-fix { flex-shrink: 0; }
 
-.member-societies .ms-avatar { background: linear-gradient(135deg, var(--color-red-700), #0b1a4a); flex-shrink: 0; }
+.member-societies .ms-avatar { background: linear-gradient(135deg, var(--color-yellow-600), #0b1a4a); flex-shrink: 0; }

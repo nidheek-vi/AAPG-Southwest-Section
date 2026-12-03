@@ -58,7 +58,7 @@ if (!empty($sponsors) || !empty($support_sponsors)):
                       <?php if ($logo): ?>
                         <img class="max-h-52 max-w-full" src="<?php echo esc_url($logo); ?>" alt="<?php echo esc_attr($title); ?>" loading="lazy">
                       <?php else: ?>
-                        <div class="py-6 font-bold text-xl my-0 text-red-700">
+                        <div class="py-6 font-bold text-xl my-0 text-yellow-600">
                           <?php
                           $initials = '';
                           $words = preg_split('/\s+/', $title);
@@ -105,7 +105,7 @@ if (!empty($sponsors) || !empty($support_sponsors)):
                     <?php if ($logo): ?>
                       <img src="<?php echo esc_url($logo); ?>" alt="<?php echo esc_attr($title); ?>" loading="lazy">
                     <?php else: ?>
-                      <div class="py-6 font-bold text-xl my-0 text-red-700">
+                      <div class="py-6 font-bold text-xl my-0 text-yellow-600">
                         <?php
                         $initials = '';
                         $words = preg_split('/\s+/', $title);

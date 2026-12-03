@@ -18,7 +18,7 @@ if (empty($items) || !is_array($items)) {
 $block_id = !empty($block['anchor']) ? $block['anchor'] : 'accordion-' . wp_unique_id();
 ?>
 
-<section class="section bg-gradient-to-br from-red-50 bg-pink-100" id="<?php echo esc_attr($block_id); ?>" data-accordion>
+<section class="section bg-gradient-to-br from-yellow-50 bg-yellow-50" id="<?php echo esc_attr($block_id); ?>" data-accordion>
     <div class="container">
         <?php if ($kicker) : ?>
             <div class="kicker"><?php echo esc_html($kicker); ?></div>

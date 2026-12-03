@@ -93,7 +93,7 @@ $current_path  = untrailingslashit(parse_url(strtok($_SERVER['REQUEST_URI'], '?'
                                         </div>
 
                                         <div class="dropdown-menu shadow-lg">
-                                            <ul class="border-t-4 border-red-700">
+                                            <ul class="border-t-4 border-yellow-600">
                                                 <?php foreach ($menu_items as $item):
                                                     $link  = $item['link'];
                                                     $item_is_current = $current_path === untrailingslashit(parse_url($link['url'], PHP_URL_PATH));
@@ -101,7 +101,7 @@ $current_path  = untrailingslashit(parse_url(strtok($_SERVER['REQUEST_URI'], '?'
                                                     <li class="border-b border-gray-100">
                                                         <a href="<?php echo esc_url($link['url']); ?>"
                                                         target="<?php echo esc_attr($link['target']); ?>"
-                                                        class="p-3 font-medium w-full transition-all hover:bg-red-100 hover:text-red-700 flex items-center gap-2 dropdown-item text-sm text-black <?php echo $item_is_current ? ' is-current' : ''; ?>">
+                                                        class="p-3 font-medium w-full transition-all hover:bg-yellow-50 hover:text-yellow-600 flex items-center gap-2 dropdown-item text-sm text-black <?php echo $item_is_current ? ' is-current' : ''; ?>">
                                                             <?php echo esc_html($link['title']); ?>
                                                         </a>
                                                     </li>
@@ -116,7 +116,7 @@ $current_path  = untrailingslashit(parse_url(strtok($_SERVER['REQUEST_URI'], '?'
                                         <!-- Direct Link (No Dropdown) -->
                                         <a href="<?php echo esc_url($group_link['url']); ?>"
                                         target="<?php echo esc_attr($group_link['target']); ?>"
-                                        class="cursor-pointer text-sm lg:text-base font-medium hover:text-red-700 py-2 px-3 space-nowrap text-black <?php echo $link_is_current ? ' is-current' : ''; ?>">
+                                        class="cursor-pointer text-sm lg:text-base font-medium hover:text-yellow-600 py-2 px-3 space-nowrap text-black <?php echo $link_is_current ? ' is-current' : ''; ?>">
                                             <?php echo esc_html($group_link['title']); ?>
                                         </a>
                                     <?php endif; ?>

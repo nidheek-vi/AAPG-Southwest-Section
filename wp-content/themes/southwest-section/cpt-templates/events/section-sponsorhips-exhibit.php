@@ -14,7 +14,7 @@ if (!empty($sponsorship_exhibit_active)):
     ?>
     <section class="section event-sec" id="sponsorhips-exhibit">
       <div class="container">
-        <div class="bg-white border-t-4 border-red-700 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 p-6 md:p-10 max-w-4xl mx-auto">
+        <div class="bg-white border-t-4 border-yellow-600 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 p-6 md:p-10 max-w-4xl mx-auto">
         <div class="mb-6">
           <div class="kicker">Get Involved</div>
           <h3 class="sub-title mt-0 mb-0">

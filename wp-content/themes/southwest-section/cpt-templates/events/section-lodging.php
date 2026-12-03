@@ -22,7 +22,7 @@ if ($lodging_rows): ?>
           ?>
           <div>
             <?php if ($info || $link_url): ?>
-              <div class="bg-white border-l-4 border-red-700 rounded-xl shadow-md p-6">
+              <div class="bg-white border-l-4 border-yellow-600 rounded-xl shadow-md p-6">
                 <?php if ($info): ?>
                   <div class="mb-4">
                     <?php echo wp_kses_post($info); ?>
@@ -80,7 +80,7 @@ if ($lodging_rows): ?>
                           <?php if ($full_address): ?>
                             <div class="flex items-start mb-4">
                               <div class="shrink-0">
-                                <i class="fa-light fa-location-dot text-xl text-red-700 mt-1"></i>
+                                <i class="fa-light fa-location-dot text-xl text-yellow-600 mt-1"></i>
                               </div>
                               <div class="ml-2">
                                 <p class="text-base mb-0"><?php echo esc_html($full_address); ?></p>
@@ -90,17 +90,17 @@ if ($lodging_rows): ?>
                           <div class="flex flex-wrap gap-4 mb-2">
                             <?php if ($phone): ?>
                               <div class="flex items-center">
-                                <i class="fa-light fa-phone text-lg text-red-700 mr-2"></i>
-                                <a href="tel:<?php echo esc_attr($phone); ?>" class="font-medium no-underline hover:text-red-700">
+                                <i class="fa-light fa-phone text-lg text-yellow-600 mr-2"></i>
+                                <a href="tel:<?php echo esc_attr($phone); ?>" class="font-medium no-underline hover:text-yellow-600">
                                   <?php echo esc_html($phone); ?>
                                 </a>
                               </div>
                             <?php endif; ?>
                             <?php if ($email): ?>
                               <div class="flex items-center">
-                                <i class="fa-light fa-envelope text-lg text-red-700 mr-2"></i>
+                                <i class="fa-light fa-envelope text-lg text-yellow-600 mr-2"></i>
                                 <a href="mailto:<?php echo esc_attr($email); ?>"
-                                  class="font-medium no-underline hover:text-red-700">
+                                  class="font-medium no-underline hover:text-yellow-600">
                                   <?php echo esc_html($email); ?>
                                 </a>
                               </div>
@@ -108,9 +108,9 @@ if ($lodging_rows): ?>
                           </div>
                           <?php if ($website): ?>
                             <div class="flex items-baseline mb-4">
-                              <i class="fa-light fa-globe text-lg text-red-700 mr-2"></i>
+                              <i class="fa-light fa-globe text-lg text-yellow-600 mr-2"></i>
                               <a href="<?php echo esc_url($website); ?>" target="_blank"
-                                class="font-medium no-underline hover:text-red-700 break-words">
+                                class="font-medium no-underline hover:text-yellow-600 break-words">
                                 <?php echo esc_html($website); ?>
                               </a>
                             </div>

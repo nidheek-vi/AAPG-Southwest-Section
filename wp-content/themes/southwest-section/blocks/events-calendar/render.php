@@ -117,11 +117,11 @@ $render_event = function ($event) {
             <?php if ($start): ?>
                 <div class="absolute top-3 left-3 flex flex-col items-center justify-center w-14 py-1 rounded-lg bg-white text-blue-700 leading-none shadow-md" aria-hidden="true">
                     <span class="text-2xl font-bold"><?php echo esc_html($start->format('j')); ?></span>
-                    <span class="text-xs font-semibold uppercase text-red-700"><?php echo esc_html($start->format('M')); ?></span>
+                    <span class="text-xs font-semibold uppercase text-yellow-600"><?php echo esc_html($start->format('M')); ?></span>
                 </div>
             <?php endif; ?>
             <?php if ($event['status']): ?>
-                <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-red-700 text-white text-xs font-semibold"><?php echo esc_html($event['status']); ?></span>
+                <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-yellow-600 text-white text-xs font-semibold"><?php echo esc_html($event['status']); ?></span>
             <?php endif; ?>
         </div>
         <div class="flex flex-col flex-1 p-5">
@@ -143,10 +143,10 @@ $render_event = function ($event) {
             <?php endif; ?>
             <div class="flex flex-col gap-2 text-sm text-gray-700 mt-auto">
                 <?php if ($event['range']): ?>
-                    <span class="flex items-center gap-2"><i class="fa-solid fa-calendar-days text-red-700" aria-hidden="true"></i><?php echo esc_html($event['range']); ?></span>
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-calendar-days text-yellow-600" aria-hidden="true"></i><?php echo esc_html($event['range']); ?></span>
                 <?php endif; ?>
                 <?php if ($place): ?>
-                    <span class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-red-700" aria-hidden="true"></i><?php echo esc_html($place); ?></span>
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-yellow-600" aria-hidden="true"></i><?php echo esc_html($place); ?></span>
                 <?php endif; ?>
             </div>
             <div class="mt-4 pt-3 border-t border-gray-200">
