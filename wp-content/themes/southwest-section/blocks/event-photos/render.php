@@ -85,7 +85,7 @@ $first   = array_key_first($years);
                                         aria-label="<?php echo esc_attr(sprintf(__('View %1$d photos: %2$s'), $count, $album_title)); ?>"><?php echo esc_html($album_title); ?></button>
                                 </h3>
                                 <?php if (!empty($album['description'])) : ?>
-                                    <p class="ep-desc is-clamped" data-ep-desc><?php echo esc_html($album['description']); ?></p>
+                                    <div class="ep-desc" data-ep-desc><?php echo wp_kses_post($album['description']); ?></div>
                                     <button type="button" class="ep-more" data-ep-more hidden aria-expanded="false"
                                         data-more="<?php esc_attr_e('Read more'); ?>" data-less="<?php esc_attr_e('Show less'); ?>"><?php esc_html_e('Read more'); ?></button>
                                 <?php endif; ?>
