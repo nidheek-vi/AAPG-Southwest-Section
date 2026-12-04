@@ -69,7 +69,7 @@
             "name": "albums",
             "aria-label": "",
             "type": "repeater",
-            "instructions": "One row per album (event). Several albums can share the same year. Clicking the card on the site opens its photos.",
+            "instructions": "",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -81,7 +81,7 @@
             "pagination": 0,
             "min": 0,
             "max": 0,
-            "collapsed": "field_ep_a_title",
+            "collapsed": "field_ep_a_year",
             "button_label": "Add Album",
             "rows_per_page": 20,
             "sub_fields": [
@@ -95,7 +95,7 @@
                     "required": 1,
                     "conditional_logic": 0,
                     "wrapper": {
-                        "width": "50",
+                        "width": "",
                         "class": "",
                         "id": ""
                     },
@@ -108,75 +108,101 @@
                     "parent_repeater": "field_ep_albums"
                 },
                 {
-                    "key": "field_ep_a_title",
-                    "label": "Album Title",
-                    "name": "title",
+                    "key": "field_6b1297235fb29",
+                    "label": "Album Data",
+                    "name": "album_data",
                     "aria-label": "",
-                    "type": "text",
-                    "instructions": "",
-                    "required": 1,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "50",
-                        "class": "",
-                        "id": ""
-                    },
-                    "default_value": "",
-                    "maxlength": "",
-                    "placeholder": "",
-                    "prepend": "",
-                    "append": "",
-                    "parent_repeater": "field_ep_albums"
-                },
-                {
-                    "key": "field_ep_a_desc",
-                    "label": "Description",
-                    "name": "description",
-                    "aria-label": "",
-                    "type": "wysiwyg",
+                    "type": "repeater",
                     "instructions": "",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
-                        "width": "100",
+                        "width": "",
                         "class": "",
                         "id": ""
                     },
-                    "default_value": "",
-                    "allow_in_bindings": 0,
-                    "tabs": "all",
-                    "toolbar": "full",
-                    "media_upload": 1,
-                    "delay": 0,
-                    "parent_repeater": "field_ep_albums"
-                },
-                {
-                    "key": "field_ep_a_images",
-                    "label": "Photos",
-                    "name": "images",
-                    "aria-label": "",
-                    "type": "gallery",
-                    "instructions": "",
-                    "required": 1,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "100",
-                        "class": "",
-                        "id": ""
-                    },
-                    "return_format": "array",
-                    "library": "all",
-                    "min": "",
-                    "max": "",
-                    "min_width": "",
-                    "min_height": "",
-                    "min_size": "",
-                    "max_width": "",
-                    "max_height": "",
-                    "max_size": "",
-                    "mime_types": "jpg,jpeg,png,webp",
-                    "insert": "append",
-                    "preview_size": "medium",
+                    "layout": "block",
+                    "pagination": 0,
+                    "min": 0,
+                    "max": 0,
+                    "collapsed": "",
+                    "button_label": "Add Row",
+                    "rows_per_page": 20,
+                    "sub_fields": [
+                        {
+                            "key": "field_ep_a_title",
+                            "label": "Album Title",
+                            "name": "title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 1,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_repeater": "field_6b1297235fb29"
+                        },
+                        {
+                            "key": "field_ep_a_desc",
+                            "label": "Description",
+                            "name": "description",
+                            "aria-label": "",
+                            "type": "wysiwyg",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "100",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "allow_in_bindings": 0,
+                            "tabs": "all",
+                            "toolbar": "full",
+                            "media_upload": 1,
+                            "delay": 0,
+                            "parent_repeater": "field_6b1297235fb29"
+                        },
+                        {
+                            "key": "field_ep_a_images",
+                            "label": "Photos",
+                            "name": "images",
+                            "aria-label": "",
+                            "type": "gallery",
+                            "instructions": "",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "100",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "library": "all",
+                            "min": "",
+                            "max": "",
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": "jpg,jpeg,png,webp",
+                            "insert": "append",
+                            "preview_size": "medium",
+                            "parent_repeater": "field_6b1297235fb29"
+                        }
+                    ],
                     "parent_repeater": "field_ep_albums"
                 }
             ]
@@ -187,7 +213,7 @@
             {
                 "param": "block",
                 "operator": "==",
-                "value": "acf/event-photos"
+                "value": "acf\/event-photos"
             }
         ]
     ],
@@ -203,5 +229,5 @@
     "display_title": "",
     "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1796300801
+    "modified": 1796380642
 }

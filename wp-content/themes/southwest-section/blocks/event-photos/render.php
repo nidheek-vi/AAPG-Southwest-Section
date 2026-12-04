@@ -15,14 +15,21 @@ if (empty($albums) || !is_array($albums)) {
     return;
 }
 
-// Group albums by year, newest year first. Albums keep the order they were added in.
+// Group albums by year, newest year first. Each year row holds several album rows (album_data);
 $years = array();
-foreach ($albums as $album) {
-    if (empty($album['images']) || !is_array($album['images'])) {
+foreach ($albums as $year_row) {
+    $year = trim((string) ($year_row['year'] ?? ''));
+    $year = $year !== '' ? $year : __('Other');
+    $rows = $year_row['album_data'] ?? array();
+    if (empty($rows) || !is_array($rows)) {
         continue;
     }
-    $year = trim((string) ($album['year'] ?? ''));
-    $years[$year !== '' ? $year : __('Other')][] = $album;
+    foreach ($rows as $album) {
+        if (empty($album['images']) || !is_array($album['images'])) {
+            continue;
+        }
+        $years[$year][] = $album;
+    }
 }
 if (empty($years)) {
     return;
