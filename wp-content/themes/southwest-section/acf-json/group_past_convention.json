@@ -433,11 +433,11 @@
                     "name": "day",
                     "aria-label": "",
                     "type": "text",
-                    "instructions": "e.g. Monday",
+                    "instructions": "",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
-                        "width": "50",
+                        "width": "34",
                         "class": "",
                         "id": ""
                     },
@@ -450,7 +450,7 @@
                 },
                 {
                     "key": "field_pc_pg_date",
-                    "label": "Date",
+                    "label": "Start date",
                     "name": "date",
                     "aria-label": "",
                     "type": "date_picker",
@@ -458,7 +458,7 @@
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
-                        "width": "50",
+                        "width": "33",
                         "class": "",
                         "id": ""
                     },
@@ -467,6 +467,25 @@
                     "first_day": 0,
                     "parent_repeater": "field_pc_program",
                     "default_to_current_date": 0
+                },
+                {
+                    "key": "field_pc_pg_end_date",
+                    "label": "End date",
+                    "name": "end_date",
+                    "aria-label": "",
+                    "type": "date_picker",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "33",
+                        "class": "",
+                        "id": ""
+                    },
+                    "display_format": "d/m/Y",
+                    "return_format": "d/m/Y",
+                    "first_day": 0,
+                    "parent_repeater": "field_pc_program"
                 },
                 {
                     "key": "field_pc_pg_items",
@@ -997,5 +1016,5 @@
     "display_title": "",
     "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1796647847
+    "modified": 1796650183
 }
