@@ -681,7 +681,7 @@
         },
         {
             "key": "field_pc_downloads",
-            "label": "PDF downloads",
+            "label": "Downloads",
             "name": "pc_downloads",
             "aria-label": "",
             "type": "repeater",
@@ -701,32 +701,11 @@
             "collapsed": "",
             "sub_fields": [
                 {
-                    "key": "field_pc_dl_label",
-                    "label": "Label",
-                    "name": "label",
+                    "key": "field_pc_dl_link",
+                    "label": "Link",
+                    "name": "link",
                     "aria-label": "",
-                    "type": "text",
-                    "instructions": "",
-                    "required": 0,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "50",
-                        "class": "",
-                        "id": ""
-                    },
-                    "parent_repeater": "field_pc_downloads",
-                    "default_value": "",
-                    "maxlength": "",
-                    "placeholder": "",
-                    "prepend": "",
-                    "append": ""
-                },
-                {
-                    "key": "field_pc_dl_file",
-                    "label": "File",
-                    "name": "file",
-                    "aria-label": "",
-                    "type": "file",
+                    "type": "link",
                     "instructions": "",
                     "required": 0,
                     "conditional_logic": 0,
@@ -736,11 +715,28 @@
                         "id": ""
                     },
                     "return_format": "array",
-                    "library": "all",
-                    "parent_repeater": "field_pc_downloads",
-                    "min_size": 0,
-                    "max_size": 0,
-                    "mime_types": ""
+                    "parent_repeater": "field_pc_downloads"
+                },
+                {
+                    "key": "field_pc_dl_text",
+                    "label": "Description",
+                    "name": "description",
+                    "aria-label": "",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "rows": 3,
+                    "placeholder": "",
+                    "new_lines": "br",
+                    "parent_repeater": "field_pc_downloads"
                 }
             ]
         },
@@ -1001,5 +997,5 @@
     "display_title": "",
     "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1796644280
+    "modified": 1796647847
 }

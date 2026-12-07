@@ -32,9 +32,9 @@
                   <img class="w-full md:w-1/5 h-auto rounded-lg object-cover self-start" src="<?php echo esc_url($ev['image']['url']); ?>" alt="<?php echo esc_attr($ev['image']['alt'] ?: ($ev['title'] ?? '')); ?>" loading="lazy">
                 <?php endif; ?>
                 <div class="flex-1 flex flex-col gap-3">
-                  <div class="space-y-2">
-                    <?php if (!empty($ev['location'])): ?><div><i class="fa-solid fa-location-dot text-blue-700 mr-2"></i><?php echo esc_html($ev['location']); ?></div><?php endif; ?>
-                    <?php if (!empty($ev['fee'])): ?><div><i class="fa-solid fa-tag text-blue-700 mr-2"></i><?php echo esc_html($ev['fee']); ?></div><?php endif; ?>
+                  <div class="space-y-2 text-blue-600">
+                    <?php if (!empty($ev['location'])): ?><div><i class="fa-solid fa-location-dot text-blue-600 mr-2"></i><?php echo esc_html($ev['location']); ?></div><?php endif; ?>
+                    <?php if (!empty($ev['fee'])): ?><div><i class="fa-solid fa-tag text-blue-600 mr-2"></i><?php echo esc_html($ev['fee']); ?></div><?php endif; ?>
                   </div>
                   <?php if (!empty($ev['description'])): ?>
                     <div><?php echo wp_kses_post($ev['description']); ?></div>
