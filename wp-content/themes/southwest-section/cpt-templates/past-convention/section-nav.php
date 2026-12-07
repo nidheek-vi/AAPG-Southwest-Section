@@ -9,7 +9,7 @@ if (!empty($pc['sponsors']))  $pc_nav[] = ['#pc-sponsors', 'fa-handshake-angle',
 if (!empty($pc['photos']))    $pc_nav[] = ['#pc-photos', 'fa-image', 'Photos'];
 ?>
 <?php if (count($pc_nav) > 1): ?>
-  <div class="bg-white border border-gray-200 shadow-lg flex flex-wrap gap-1 sticky mx-auto justify-center py-2 px-3 rounded-full w-fit top-28 z-10 -mt-7 mb-2">
+  <div data-scroll-nav class="bg-white border border-gray-200 shadow-lg hidden lg:flex flex-wrap gap-1 sticky mx-auto justify-center py-2 px-3 rounded-full w-fit top-24 z-10 -mt-7 mb-2">
     <?php foreach ($pc_nav as $item): ?>
       <a href="<?php echo esc_attr($item[0]); ?>" class="text-blue-700 hover:bg-blue-700 hover:text-white transition-all flex items-center no-underline px-4 py-1 rounded-full">
         <i class="fa-solid <?php echo esc_attr($item[1]); ?> mr-2"></i>

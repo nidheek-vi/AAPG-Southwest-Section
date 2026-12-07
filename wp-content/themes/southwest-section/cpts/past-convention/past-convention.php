@@ -35,3 +35,14 @@ add_action('pre_get_posts', function ($q) {
     $q->set('posts_per_page', -1);
   }
 });
+
+// Archive (/past-conventions/) uses the template in inc/custom.
+add_filter('template_include', function ($template) {
+  if (is_post_type_archive(AAPG_CPT_PAST_CONVENTION)) {
+    $custom = get_template_directory() . '/inc/custom/past-convention.php';
+    if (file_exists($custom)) {
+      return $custom;
+    }
+  }
+  return $template;
+});

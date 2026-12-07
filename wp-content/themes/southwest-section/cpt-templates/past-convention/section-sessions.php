@@ -1,11 +1,11 @@
 <?php if (!empty($pc['sessions'])): ?>
   <section class="section event-sec bg-yellow-50" id="pc-sessions">
     <div class="container">
-      <div class="text-center">
+      <div class="text-left">
         <div class="kicker">Technical Sessions</div>
         <h3 class="sub-title mt-0 mb-8">List of Talks</h3>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10 lg:mt-12">
         <?php foreach ($pc['sessions'] as $s):
           $talks = array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', (string) ($s['talks'] ?? ''))));
           ?>

@@ -5,7 +5,7 @@
         <div class="kicker">Convention Events</div>
         <h3 class="sub-title mt-0 mb-8">Field Trips, Short Courses &amp; Social Events</h3>
       </div>
-      <div class="flex flex-col gap-3">
+      <div class="flex flex-col gap-3 mt-10 lg:mt-16">
         <?php foreach ($pc['events'] as $i => $ev):
           $uid = 'pc-event-' . $i;
           $ev_d = vivansh_parse_event_date($ev['date'] ?? '');
@@ -29,7 +29,7 @@
               data-accordion-body role="region" aria-labelledby="<?php echo esc_attr($uid); ?>-head">
               <div class="flex flex-col md:flex-row gap-5">
                 <?php if (!empty($ev['image']['url'])): ?>
-                  <img class="w-full md:w-1/4 h-auto rounded-lg object-cover self-start" src="<?php echo esc_url($ev['image']['url']); ?>" alt="<?php echo esc_attr($ev['image']['alt'] ?: ($ev['title'] ?? '')); ?>" loading="lazy">
+                  <img class="w-full md:w-1/5 h-auto rounded-lg object-cover self-start" src="<?php echo esc_url($ev['image']['url']); ?>" alt="<?php echo esc_attr($ev['image']['alt'] ?: ($ev['title'] ?? '')); ?>" loading="lazy">
                 <?php endif; ?>
                 <div class="flex-1 flex flex-col gap-3">
                   <div class="space-y-2">

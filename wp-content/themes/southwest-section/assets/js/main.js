@@ -102,6 +102,16 @@ jQuery(document).ready(function($) {
       });
    });
 
+   // Smooth scroll for in-page section navs: <div data-scroll-nav><a href="#id">
+   $('[data-scroll-nav] a[href^="#"]').on('click', function(e) {
+      const $target = $(this.getAttribute('href'));
+      if (!$target.length) return;
+      e.preventDefault();
+      const offset = ($('header.sticky').outerHeight() || 0) + ($(this).closest('[data-scroll-nav]').outerHeight() || 0) + 16;
+      $('html, body').animate({ scrollTop: $target.offset().top - offset }, 600);
+      history.replaceState(null, '', this.getAttribute('href'));
+   });
+
    // Accordion block
    $('[data-accordion]').each(function() {
       const $root = $(this);

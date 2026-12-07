@@ -1,5 +1,5 @@
 <?php require_once get_template_directory() . '/cpt-templates/events/event-helpers.php'; ?>
-<section class="section left-img-hero full-banner bg-overlay text-white flex items-center relative">
+<section class="section left-img-hero bg-overlay text-white flex items-center relative">
   <div class="container relative z-10 px-3 text-center">
     <div class="kicker">Archive</div>
     <h1 class="xl:text-6xl lg:text-5xl text-3xl font-semibold text-shadow m-0 leading-tight">Past Conventions</h1>
