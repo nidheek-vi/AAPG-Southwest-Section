@@ -26,7 +26,7 @@ $current_path  = untrailingslashit(parse_url(strtok($_SERVER['REQUEST_URI'], '?'
                     <div class="top-header-text"><?php echo wp_kses_post(nl2br($top_header_text)); ?></div>
                 <?php endif; ?>
                 <?php if ($top_head_buttons): ?>
-                    <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-3 ml-auto">
                         <?php foreach ($top_head_buttons as $row):
                             $link = $row['link_text'];
                             if (!$link) continue;

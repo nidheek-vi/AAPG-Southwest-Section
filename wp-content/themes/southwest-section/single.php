@@ -18,6 +18,10 @@ get_header();
                 require get_template_directory() . '/cpt-templates/events/single.php';
                 break;
 
+            case 'past_convention':
+                require get_template_directory() . '/cpt-templates/past-convention/single.php';
+                break;
+
             case 'post':
             case 'page':
             default:
