@@ -39,10 +39,18 @@
                   <?php if (!empty($ev['description'])): ?>
                     <div><?php echo wp_kses_post($ev['description']); ?></div>
                   <?php endif; ?>
-                  <?php if (!empty($ev['flyer']['url'])): ?>
-                    <a href="<?php echo esc_url($ev['flyer']['url']); ?>" target="_blank" rel="noopener" class="btn btn-primary-outline self-start">
-                      <i class="fa-solid fa-file-pdf mr-2"></i>View flyer
-                    </a>
+                  <?php if (!empty($ev['links'])): ?>
+                    <div class="flex flex-wrap gap-3">
+                      <?php foreach ($ev['links'] as $row):
+                        $lk = $row['link'] ?? null;
+                        if (empty($lk['url'])) continue;
+                        $lk_target = !empty($lk['target']) ? $lk['target'] : '_self';
+                        ?>
+                        <a href="<?php echo esc_url($lk['url']); ?>" target="<?php echo esc_attr($lk_target); ?>"<?php echo $lk_target === '_blank' ? ' rel="noopener"' : ''; ?> class="btn btn-primary w-fit">
+                          <?php echo esc_html($lk['title'] ?: 'View details'); ?>
+                        </a>
+                      <?php endforeach; ?>
+                    </div>
                   <?php endif; ?>
                 </div>
               </div>

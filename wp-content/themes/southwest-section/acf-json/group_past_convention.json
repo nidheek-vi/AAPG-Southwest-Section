@@ -26,7 +26,7 @@
             "name": "pc_subtitle",
             "aria-label": "",
             "type": "text",
-            "instructions": "e.g. Southwest Strategies – Stay The Course",
+            "instructions": "",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -54,8 +54,8 @@
                 "class": "",
                 "id": ""
             },
-            "display_format": "d\/m\/Y",
-            "return_format": "d\/m\/Y",
+            "display_format": "d/m/Y",
+            "return_format": "d/m/Y",
             "first_day": 0,
             "default_to_current_date": 0
         },
@@ -73,8 +73,8 @@
                 "class": "",
                 "id": ""
             },
-            "display_format": "d\/m\/Y",
-            "return_format": "d\/m\/Y",
+            "display_format": "d/m/Y",
+            "return_format": "d/m/Y",
             "first_day": 0,
             "default_to_current_date": 0
         },
@@ -136,7 +136,7 @@
         },
         {
             "key": "field_pc_intro",
-            "label": "Intro \/ Chairman's letter",
+            "label": "Intro / Chairman's letter",
             "name": "pc_intro",
             "aria-label": "",
             "type": "wysiwyg",
@@ -251,8 +251,8 @@
                         "class": "",
                         "id": ""
                     },
-                    "display_format": "d\/m\/Y",
-                    "return_format": "d\/m\/Y",
+                    "display_format": "d/m/Y",
+                    "return_format": "d/m/Y",
                     "first_day": 0,
                     "parent_repeater": "field_pc_events",
                     "default_to_current_date": 0
@@ -321,12 +321,12 @@
                     "default_value": ""
                 },
                 {
-                    "key": "field_pc_ev_flyer",
-                    "label": "Flyer (PDF)",
-                    "name": "flyer",
+                    "key": "field_pc_ev_links",
+                    "label": "Links",
+                    "name": "links",
                     "aria-label": "",
-                    "type": "file",
-                    "instructions": "",
+                    "type": "repeater",
+                    "instructions": "Flyer, registration or info links. Each link text becomes a button label.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -334,12 +334,30 @@
                         "class": "",
                         "id": ""
                     },
-                    "return_format": "array",
-                    "library": "all",
+                    "layout": "table",
+                    "button_label": "Add Link",
+                    "min": 0,
+                    "max": 0,
                     "parent_repeater": "field_pc_events",
-                    "min_size": 0,
-                    "max_size": 0,
-                    "mime_types": ""
+                    "sub_fields": [
+                        {
+                            "key": "field_pc_ev_link",
+                            "label": "Link",
+                            "name": "link",
+                            "aria-label": "",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "parent_repeater": "field_pc_ev_links"
+                        }
+                    ]
                 },
                 {
                     "key": "field_pc_ev_img",
@@ -436,7 +454,7 @@
                     "name": "date",
                     "aria-label": "",
                     "type": "date_picker",
-                    "instructions": "The weekday shows automatically if Day is empty",
+                    "instructions": "",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -444,8 +462,8 @@
                         "class": "",
                         "id": ""
                     },
-                    "display_format": "d\/m\/Y",
-                    "return_format": "d\/m\/Y",
+                    "display_format": "d/m/Y",
+                    "return_format": "d/m/Y",
                     "first_day": 0,
                     "parent_repeater": "field_pc_program",
                     "default_to_current_date": 0
@@ -766,7 +784,7 @@
         },
         {
             "key": "field_pc_sponsors",
-            "label": "Sponsors \/ Exhibitors",
+            "label": "Sponsors / Exhibitors",
             "name": "pc_sponsors",
             "aria-label": "",
             "type": "relationship",
@@ -983,5 +1001,5 @@
     "display_title": "",
     "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1796639030
+    "modified": 1796644280
 }
