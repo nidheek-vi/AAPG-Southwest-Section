@@ -1,6 +1,6 @@
 {
     "key": "group_past_convention",
-    "title": "Past Convention",
+    "title": "CPT : Past Convention",
     "fields": [
         {
             "key": "field_pc_tab_basic",
@@ -459,6 +459,8 @@
                     "min": 0,
                     "max": 0,
                     "parent_repeater": "field_pc_events",
+                    "rows_per_page": 20,
+                    "collapsed": "",
                     "sub_fields": [
                         {
                             "key": "field_pc_ev_link",
@@ -617,16 +619,17 @@
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
-                        "width": "34",
+                        "width": "24",
                         "class": "",
                         "id": ""
                     },
-                    "parent_repeater": "field_pc_program",
                     "default_value": "",
                     "maxlength": "",
+                    "allow_in_bindings": 1,
                     "placeholder": "",
                     "prepend": "",
-                    "append": ""
+                    "append": "",
+                    "parent_repeater": "field_pc_program"
                 },
                 {
                     "key": "field_pc_pg_date",
@@ -638,15 +641,16 @@
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
-                        "width": "33",
+                        "width": "25",
                         "class": "",
                         "id": ""
                     },
                     "display_format": "d/m/Y",
                     "return_format": "d/m/Y",
                     "first_day": 0,
-                    "parent_repeater": "field_pc_program",
-                    "default_to_current_date": 0
+                    "default_to_current_date": 0,
+                    "allow_in_bindings": 1,
+                    "parent_repeater": "field_pc_program"
                 },
                 {
                     "key": "field_pc_pg_end_date",
@@ -658,13 +662,15 @@
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
-                        "width": "33",
+                        "width": "25",
                         "class": "",
                         "id": ""
                     },
                     "display_format": "d/m/Y",
                     "return_format": "d/m/Y",
                     "first_day": 0,
+                    "default_to_current_date": 0,
+                    "allow_in_bindings": 1,
                     "parent_repeater": "field_pc_program"
                 },
                 {
@@ -682,12 +688,11 @@
                         "id": ""
                     },
                     "layout": "block",
-                    "button_label": "Add Row",
-                    "parent_repeater": "field_pc_program",
                     "min": 0,
                     "max": 0,
+                    "collapsed": "field_pc_it_title",
+                    "button_label": "Add Row",
                     "rows_per_page": 20,
-                    "collapsed": "",
                     "sub_fields": [
                         {
                             "key": "field_pc_it_time",
@@ -772,8 +777,53 @@
                             "message": "",
                             "ui_on_text": "",
                             "ui_off_text": ""
+                        },
+                        {
+                            "key": "field_6b17d1109daf6",
+                            "label": "Poster Sessions",
+                            "name": "poster_sessions",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ui_on_text": "",
+                            "ui_off_text": "",
+                            "parent_repeater": "field_pc_pg_items"
+                        },
+                        {
+                            "key": "field_6b17d1abb2b82",
+                            "label": "Other Notes",
+                            "name": "other_notes",
+                            "aria-label": "",
+                            "type": "wysiwyg",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "allow_in_bindings": 0,
+                            "tabs": "all",
+                            "toolbar": "full",
+                            "media_upload": 1,
+                            "delay": 0,
+                            "parent_repeater": "field_pc_pg_items"
                         }
-                    ]
+                    ],
+                    "parent_repeater": "field_pc_program"
                 }
             ]
         },
@@ -1476,5 +1526,5 @@
     "display_title": "",
     "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1796650183
+    "modified": 1796723561
 }

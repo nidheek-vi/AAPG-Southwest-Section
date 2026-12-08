@@ -52,17 +52,25 @@
         <?php foreach ($days as $i => $d): ?>
           <div id="<?php echo esc_attr($d['id']); ?>" role="tabpanel" data-tab-panel class="bg-white rounded-lg shadow pt-4 overflow-hidden<?php echo $i ? ' hidden' : ''; ?>">
             <?php foreach ($d['items'] as $k => $item): ?>
-              <div class="flex flex-col md:flex-row gap-2 md:gap-6 px-5 py-3<?php echo $k ? ' border-t border-gray-200' : ''; ?><?php echo !empty($item['break']) ? ' bg-gray-100' : ''; ?>">
-                <?php if (!empty($item['time'])): ?>
-                  <div class="md:w-1/4 font-bold text-blue-600"><?php echo esc_html($item['time']); ?></div>
-                <?php endif; ?>
-                <div class="flex-1">
-                  <div class="lg:text-lg"><?php echo esc_html($item['title'] ?? ''); ?></div>
-                  <?php if (!empty($item['speakers'])): ?>
-                    <div class="mt-1 text-gray-800">
-                      <?php echo esc_html($item['speakers']); ?>
-                    </div>
+              <div class="<?php echo !empty($item['poster_sessions']) ? 'border-l-4 border-blue-500 rounded-md bg-blue-50' : ''; ?>">
+                <div class="flex flex-col md:flex-row gap-2 md:gap-6 px-5 py-3<?php echo $k ? ' border-t border-gray-200' : ''; ?><?php echo !empty($item['break']) ? ' bg-gray-100' : ''; ?>">
+                  <?php if (!empty($item['time'])): ?>
+                    <div class="md:w-1/4 font-bold text-blue-600"><?php echo esc_html($item['time']); ?></div>
                   <?php endif; ?>
+                  <div class="flex-1">
+                    <?php if (!empty($item['poster_sessions'])): ?>
+                      <div class="mb-4 text-xl font-semibold text-blue-500"><i class="fa-solid fa-image mr-2" aria-hidden="true"></i>Poster Session:</div>
+                    <?php endif; ?>
+                    <div class="lg:text-lg"><?php echo esc_html($item['title'] ?? ''); ?></div>
+                    <?php if (!empty($item['speakers'])): ?>
+                      <div class="mt-1 text-gray-800">
+                        <?php echo esc_html($item['speakers']); ?>
+                      </div>
+                    <?php endif; ?>
+                    <?php if (!empty($item['other_notes'])): ?>
+                      <div class="mt-2"><?php echo wp_kses_post($item['other_notes']); ?></div>
+                    <?php endif; ?>
+                  </div>
                 </div>
               </div>
             <?php endforeach; ?>
