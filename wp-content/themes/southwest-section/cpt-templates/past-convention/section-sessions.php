@@ -9,7 +9,7 @@
           <div class="bg-white rounded-lg shadow-md p-5">
             <h4 class="text-xl font-semibold text-blue-900 mt-0 mb-3"><?php echo esc_html($s['title'] ?? ''); ?></h4>
             <ol class="list-decimal pl-5 space-y-2 text-gray-800 m-0">
-              <?php foreach ($talks as $t): ?><li><?php echo esc_html($t); ?></li><?php endforeach; ?>
+              <?php foreach ($talks as $t): ?><li><?php echo wp_kses_post($t); ?></li><?php endforeach; ?>
             </ol>
           </div>
         <?php endforeach; ?>
