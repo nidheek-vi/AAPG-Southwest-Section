@@ -53,7 +53,9 @@
           <div id="<?php echo esc_attr($d['id']); ?>" role="tabpanel" data-tab-panel class="bg-white rounded-lg shadow pt-4 overflow-hidden<?php echo $i ? ' hidden' : ''; ?>">
             <?php foreach ($d['items'] as $k => $item): ?>
               <div class="flex flex-col md:flex-row gap-2 md:gap-6 px-5 py-3<?php echo $k ? ' border-t border-gray-200' : ''; ?><?php echo !empty($item['break']) ? ' bg-gray-100' : ''; ?>">
-                <div class="md:w-1/4 font-bold text-blue-600"><?php echo esc_html($item['time'] ?? ''); ?></div>
+                <?php if (!empty($item['time'])): ?>
+                  <div class="md:w-1/4 font-bold text-blue-600"><?php echo esc_html($item['time']); ?></div>
+                <?php endif; ?>
                 <div class="flex-1">
                   <div class="lg:text-lg"><?php echo esc_html($item['title'] ?? ''); ?></div>
                   <?php if (!empty($item['speakers'])): ?>
