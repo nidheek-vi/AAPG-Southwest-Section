@@ -5,6 +5,23 @@
  */
 require_once get_template_directory() . '/cpt-templates/events/event-helpers.php';
 
+/** Section heading block; ACF values override the defaults passed in. */
+if (!function_exists('pc_section_heading')) {
+  function pc_section_heading($pc, $sec, $align, $def_kicker, $def_title, $mb = 'mb-8') {
+    $h = $pc['headings'][$sec] ?? [];
+    $kicker = $h['kicker'] ?: $def_kicker;
+    $title = $h['title'] ?: $def_title;
+    $sub = $h['subtitle'] ?? '';
+    ?>
+    <div class="text-<?php echo esc_attr($align); ?>">
+      <?php if ($kicker): ?><div class="kicker"><?php echo esc_html($kicker); ?></div><?php endif; ?>
+      <h3 class="sub-title mt-0 <?php echo esc_attr($mb); ?>"><?php echo esc_html($title); ?></h3>
+      <?php if ($sub): ?><div class="md:text-lg text-gray-800 mt-0 mb-8"><?php echo nl2br(wp_kses($sub)); ?></div><?php endif; ?>
+    </div>
+    <?php
+  }
+}
+
 if (have_posts()):
   while (have_posts()):
     the_post();
@@ -27,9 +44,17 @@ if (have_posts()):
       'sessions'     => get_field('pc_sessions'),
       'downloads'    => get_field('pc_downloads'),
       'sponsors'     => get_field('pc_sponsors'),
-      'sponsor_title' => get_field('pc_sponsor_title'),
       'photos'       => get_field('pc_photos'),
+      'headings'     => [],
     ];
+
+    foreach (['about', 'events', 'program', 'sessions', 'downloads', 'sponsors', 'photos', 'contacts'] as $sec) {
+      $pc['headings'][$sec] = [
+        'kicker'   => get_field("pc_{$sec}_kicker"),
+        'title'    => get_field("pc_{$sec}_title"),
+        'subtitle' => get_field("pc_{$sec}_subtitle"),
+      ];
+    }
 
     include 'section-hero.php';
     include 'section-nav.php';

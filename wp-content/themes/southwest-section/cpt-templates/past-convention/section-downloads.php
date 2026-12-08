@@ -1,10 +1,7 @@
 <?php if (!empty($pc['downloads'])): ?>
   <section class="section event-sec" id="pc-downloads">
     <div class="container">
-      <div class="text-left">
-        <div class="kicker">Resources</div>
-        <h3 class="sub-title mt-0 mb-8">Downloads</h3>
-      </div>
+      <?php pc_section_heading($pc, 'downloads', 'left', 'Resources', 'Downloads'); ?>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10 lg:mt-12">
         <?php foreach ($pc['downloads'] as $d):
           $lk = $d['link'] ?? null;

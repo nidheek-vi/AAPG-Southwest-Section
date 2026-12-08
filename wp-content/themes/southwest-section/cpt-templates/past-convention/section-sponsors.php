@@ -1,11 +1,8 @@
 <?php if (!empty($pc['sponsors'])): ?>
   <section class="section sponsors-design event-sec bg-yellow-50" id="pc-sponsors">
     <div class="container">
-      <div class="text-center">
-        <div class="kicker">Thank You</div>
-        <h3 class="sub-title mt-0 mb-0"><?php echo esc_html($pc['sponsor_title'] ?: 'Sponsors & Exhibitors'); ?></h3>
-      </div>
-      <div class="flex flex-wrap justify-center items-start gap-8 mt-12">
+      <?php pc_section_heading($pc, 'sponsors', 'center', 'Thank You', 'Sponsors & Exhibitors', 'mb-0'); ?>
+      <div class="flex flex-wrap justify-center items-start gap-8 mt-10 lg:mt-12">
         <?php foreach ($pc['sponsors'] as $sp):
           $sid = is_object($sp) ? $sp->ID : (int) $sp;
           $name = get_the_title($sid);

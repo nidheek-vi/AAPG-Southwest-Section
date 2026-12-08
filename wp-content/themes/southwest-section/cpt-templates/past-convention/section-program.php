@@ -1,12 +1,9 @@
 <?php if (!empty($pc['program'])): ?>
   <section class="section event-sec" id="pc-program">
     <div class="container">
-      <div class="text-center">
-        <div class="kicker">Schedule</div>
-        <h3 class="sub-title mt-0 mb-8">Convention Program</h3>
-      </div>
+      <?php pc_section_heading($pc, 'program', 'center', 'Schedule', 'Convention Program'); ?>
       <?php foreach ($pc['program'] as $day): ?>
-        <div class="bg-white rounded-lg shadow-md overflow-hidden mb-6">
+        <div class="bg-white rounded-lg shadow-md overflow-hidden mb-6 mt-10 lg:mt-12">
           <?php
           $day_dt = vivansh_parse_event_date($day['date'] ?? '');
           $day_end = vivansh_parse_event_date($day['end_date'] ?? '');

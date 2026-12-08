@@ -1,10 +1,7 @@
 <?php if (!empty($pc['contacts'])): ?>
-  <section class="section event-sec bg-yellow-50" id="pc-contacts">
+  <section class="section event-sec" id="pc-contacts">
     <div class="container">
-      <div class="text-left">
-        <div class="kicker">Get in Touch</div>
-        <h3 class="sub-title mt-0 mb-8">Convention Contacts</h3>
-      </div>
+      <?php pc_section_heading($pc, 'contacts', 'left', 'Get in Touch', 'Convention Contacts'); ?>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10 lg:mt-12">
         <?php foreach ($pc['contacts'] as $c): ?>
           <div class="bg-white rounded-lg shadow-md p-5">

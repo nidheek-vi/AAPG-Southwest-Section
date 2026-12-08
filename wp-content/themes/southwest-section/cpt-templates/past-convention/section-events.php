@@ -1,10 +1,7 @@
 <?php if (!empty($pc['events'])): ?>
-  <section class="section event-sec bg-yellow-50" id="pc-events" data-accordion>
+  <section class="section event-sec" id="pc-events" data-accordion>
     <div class="container">
-      <div class="text-center">
-        <div class="kicker">Convention Events</div>
-        <h3 class="sub-title mt-0 mb-8">Field Trips, Short Courses &amp; Social Events</h3>
-      </div>
+      <?php pc_section_heading($pc, 'events', 'center', 'Convention Events', 'Field Trips, Short Courses & Social Events'); ?>
       <div class="flex flex-col gap-3 mt-10 lg:mt-16">
         <?php foreach ($pc['events'] as $i => $ev):
           $uid = 'pc-event-' . $i;
