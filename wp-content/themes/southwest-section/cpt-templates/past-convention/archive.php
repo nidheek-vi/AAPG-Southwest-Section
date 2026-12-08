@@ -19,7 +19,8 @@
         $sub = get_field('pc_subtitle');
         ?>
         <a class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col no-underline text-gray-800 hover:shadow-lg transition-all duration-300" href="<?php the_permalink(); ?>">
-          <?php if ($img): ?><img class="w-full h-56 object-cover" src="<?php echo esc_url($img); ?>" alt="" loading="lazy"><?php endif; ?>
+          <?php if (!$img) $img = get_template_directory_uri() . '/assets/img/photo.png'; ?>
+          <img class="w-full h-56 object-cover" src="<?php echo esc_url($img); ?>" alt="" loading="lazy">
           <div class="p-5 flex flex-col gap-3 flex-1">
             <h4 class="text-xl font-semibold text-blue-900 m-0"><?php the_title(); ?></h4>
             <?php if ($sub): ?><div><?php echo wp_kses_post($sub); ?></div><?php endif; ?>
