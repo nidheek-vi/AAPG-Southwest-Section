@@ -109,9 +109,9 @@ $render_event = function ($event) use ($list_view) {
     if ($list_view) {
         ?>
     <a href="<?php echo esc_url(get_permalink($post)); ?>" target="_blank" class="flex flex-col sm:flex-row bg-white border border-gray-200 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300">
-        <div class="relative h-48 sm:h-auto sm:w-64 lg:w-72 bg-blue-700 shrink-0">
+        <div class="relative h-48 lg:h-54 sm:w-64 lg:w-72 bg-blue-700 shrink-0 flex justify-center items-center">
             <?php if ($event['image']): ?>
-                <img class="w-full h-full object-cover sm:absolute sm:inset-0" src="<?php echo esc_url($event['image']); ?>" alt="" loading="lazy">
+                <img class="max-w-full max-h-full object-contain sm:absolute sm:inset-0" src="<?php echo esc_url($event['image']); ?>" alt="" loading="lazy">
             <?php else: ?>
                 <div class="w-full h-full flex items-center justify-center text-blue-400 text-6xl sm:absolute sm:inset-0">
                     <i class="fa-regular fa-calendar" aria-hidden="true"></i>
@@ -165,9 +165,9 @@ $render_event = function ($event) use ($list_view) {
     }
     ?>
     <a href="<?php echo esc_url(get_permalink($post)); ?>" target="_blank" class="flex flex-col h-full bg-white border border-gray-200 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300">
-        <div class="relative h-48 bg-blue-700 shrink-0">
+        <div class="relative h-48 lg:h-56 bg-blue-700 shrink-0 flex justify-center items-center">
             <?php if ($event['image']): ?>
-                <img class="w-full h-full object-cover" src="<?php echo esc_url($event['image']); ?>" alt="" loading="lazy">
+                <img class="max-w-full max-h-full object-contain" src="<?php echo esc_url($event['image']); ?>" alt="" loading="lazy">
             <?php else: ?>
                 <div class="w-full h-full flex items-center justify-center text-blue-400 text-6xl">
                     <i class="fa-regular fa-calendar" aria-hidden="true"></i>
