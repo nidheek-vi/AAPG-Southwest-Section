@@ -29,7 +29,7 @@ $section_style = !empty($bg_color) ? 'style="background-color: ' . esc_attr($bg_
             <!-- Content Column -->
             <div class="w-full <?php echo esc_attr($row_layout ? '' : 'lg:w-1/2'); ?>">
                 <?php if ($kicker): ?>
-                    <div class="kicker"><?php echo esc_html($kicker); ?></div>
+                    <div class="w-fit bg-yellow-50 text-yellow-600 text-xs px-2 py-0.5 rounded-full font-bold mb-1"><?php echo esc_html($kicker); ?></div>
                 <?php endif; ?>
                 <?php if ($title): ?>
                     <h2 class="mb-5 sub-title"><?php echo esc_html($title); ?></h2>
