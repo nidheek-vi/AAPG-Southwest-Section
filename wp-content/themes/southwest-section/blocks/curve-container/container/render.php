@@ -55,11 +55,11 @@ if ($bg_image && !empty($bg_image['url'])) {
         <div class="section">
             <div class="container">
                 <?php if ($title): ?>
-                    <h2 class="section-title mt-0"><?php echo esc_html($title); ?></h2>
+                    <h2 class="sub-title mt-0"><?php echo esc_html($title); ?></h2>
                 <?php endif; ?>
 
                 <?php if ($description): ?>
-                    <div class="section-description">
+                    <div class="sub-text">
                         <?php echo wp_kses_post($description); ?>
                     </div>
                 <?php endif; ?>
