@@ -75,7 +75,7 @@ $section_style = !empty($bg_color) ? 'style="background-color: ' . esc_attr($bg_
                                     </div>
                                 <?php endif; ?>
                                 <?php if (!empty($card['kicker'])): ?>
-                                    <div class="kicker"><?php echo esc_html($card['kicker']); ?></div>
+                                    <div class="w-fit bg-yellow-50 text-yellow-600 text-xs px-2 py-0.5 rounded-full font-bold mb-1"><?php echo esc_html($card['kicker']); ?></div>
                                 <?php endif; ?>
                                 <?php if (!empty($card['title'])): ?>
                                     <div class="font-semibold text-lg lg:text-xl mb-4"><?php echo esc_html($card['title']); ?></div>
