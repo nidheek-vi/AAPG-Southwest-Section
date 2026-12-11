@@ -346,7 +346,7 @@
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
-                        "width": "30",
+                        "width": "39",
                         "class": "",
                         "id": ""
                     },
@@ -359,6 +359,46 @@
                     "parent_repeater": "field_16d2bcb7ac9d"
                 },
                 {
+                    "key": "field_card_link7b2e",
+                    "label": "Link",
+                    "name": "link",
+                    "aria-label": "",
+                    "type": "link",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "40",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "allow_in_bindings": 0,
+                    "parent_repeater": "field_16d2bcb7ac9d"
+                },
+                {
+                    "key": "field_card_linkicon9c4d",
+                    "label": "Link Icon",
+                    "name": "link_icon",
+                    "aria-label": "",
+                    "type": "true_false",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "20",
+                        "class": "",
+                        "id": ""
+                    },
+                    "message": "",
+                    "default_value": 0,
+                    "allow_in_bindings": 0,
+                    "ui": 0,
+                    "ui_on_text": "",
+                    "ui_off_text": "",
+                    "parent_repeater": "field_16d2bcb7ac9d"
+                },
+                {
                     "key": "field_1f33386a330f",
                     "label": "Description",
                     "name": "description",
@@ -368,7 +408,7 @@
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
-                        "width": "69",
+                        "width": "",
                         "class": "",
                         "id": ""
                     },
@@ -402,7 +442,7 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "allow_ai_access": false,
+    "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1791970048
+    "modified": 1796990208
 }

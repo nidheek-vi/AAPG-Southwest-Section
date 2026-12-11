@@ -29,7 +29,7 @@ $section_style = !empty($bg_color) ? 'style="background-color: ' . esc_attr($bg_
             <!-- Content Column -->
             <div class="w-full <?php echo esc_attr($row_layout ? '' : 'lg:w-1/2'); ?>">
                 <?php if ($kicker): ?>
-                    <div class="w-fit bg-yellow-50 text-yellow-600 text-xs px-2 py-0.5 rounded-full font-bold mb-1"><?php echo esc_html($kicker); ?></div>
+                    <div class="kicker"><?php echo esc_html($kicker); ?></div>
                 <?php endif; ?>
                 <?php if ($title): ?>
                     <h2 class="mb-5 sub-title"><?php echo esc_html($title); ?></h2>
@@ -63,7 +63,7 @@ $section_style = !empty($bg_color) ? 'style="background-color: ' . esc_attr($bg_
                 <div class="w-full <?php echo esc_attr($row_layout ? '' : 'lg:w-1/2'); ?>">
                     <div class="grid <?php echo esc_attr($grid_col_class); ?> gap-4 sm:gap-6">
                         <?php foreach ($cards as $card): ?>
-                            <div class="<?php echo $hide_card_shadow ? "" : "bg-white border border-gray-200 rounded-2xl shadow-sm p-3 md:p-6 hover:bg-gray-50 transition-all"; ?>">
+                            <div class="<?php echo $hide_card_shadow ? "" : "bg-white border border-gray-200 rounded-2xl shadow-sm p-3 md:p-6 hover:bg-gray-50 transition-all flex flex-col"; ?>">
                                 <?php if (!empty($card['image'])): ?>
                                     <div class="w-full overflow-hidden rounded-lg mb-4 bg-gray-100" style="aspect-ratio: 16 / 9;">
                                         <?php echo wp_get_attachment_image($card['image'], 'medium_large', false, array('class' => 'w-full h-full object-contain')); ?>
@@ -91,6 +91,16 @@ $section_style = !empty($bg_color) ? 'style="background-color: ' . esc_attr($bg_
                                             </button>
                                         <?php endif; ?>
                                     </div>
+                                <?php endif; ?>
+                                <?php if (!empty($card['link']['url'])): ?>
+                                    <a class="btn btn-secondary w-fit mt-auto" href="<?php echo esc_url($card['link']['url']); ?>"
+                                        target="<?php echo esc_attr(!empty($card['link']['target']) ? $card['link']['target'] : '_self'); ?>"
+                                        <?php echo (($card['link']['target'] ?? '') === '_blank') ? 'rel="noopener noreferrer"' : ''; ?>>
+                                        <?php echo esc_html($card['link']['title'] ?? ''); ?>
+                                        <?php if (!empty($card['link_icon'])): ?>
+                                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                        <?php endif; ?>
+                                    </a>
                                 <?php endif; ?>
                             </div>
                         <?php endforeach; ?>
