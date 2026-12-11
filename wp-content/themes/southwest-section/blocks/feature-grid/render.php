@@ -93,8 +93,8 @@ $section_style = !empty($bg_color) ? 'style="background-color: ' . esc_attr($bg_
                                     </div>
                                 <?php endif; ?>
                                 <?php if (!empty($card['link']['url'])): ?>
-                                    <div class="mt-3">
-                                        <a class="btn btn-secondary w-fit mt-auto" href="<?php echo esc_url($card['link']['url']); ?>"
+                                    <div class="mt-auto">
+                                        <a class="btn btn-secondary w-fit mt-4" href="<?php echo esc_url($card['link']['url']); ?>"
                                             target="<?php echo esc_attr(!empty($card['link']['target']) ? $card['link']['target'] : '_self'); ?>"
                                             <?php echo (($card['link']['target'] ?? '') === '_blank') ? 'rel="noopener noreferrer"' : ''; ?>>
                                             <?php echo esc_html($card['link']['title'] ?? ''); ?>
