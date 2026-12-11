@@ -65,8 +65,8 @@ $section_style = !empty($bg_color) ? 'style="background-color: ' . esc_attr($bg_
                         <?php foreach ($cards as $card): ?>
                             <div class="<?php echo $hide_card_shadow ? "" : "bg-white border border-gray-200 rounded-2xl shadow-sm p-3 md:p-6 hover:bg-gray-50 transition-all flex flex-col"; ?>">
                                 <?php if (!empty($card['image'])): ?>
-                                    <div class="w-full overflow-hidden rounded-lg mb-4 bg-gray-100" style="aspect-ratio: 16 / 9;">
-                                        <?php echo wp_get_attachment_image($card['image'], 'medium_large', false, array('class' => 'w-full h-full object-contain')); ?>
+                                    <div class="bg-gray-100 flex items-center justify-center h-64 mb-4 overflow-hidden rounded-lg w-full" style="aspect-ratio: 16 / 9;">
+                                        <?php echo wp_get_attachment_image($card['image'], 'medium_large', false, array('class' => 'max-w-full max-h-full object-contain')); ?>
                                     </div>
                                 <?php endif; ?>
                                 <?php if (!empty($card['icon'])): ?>
