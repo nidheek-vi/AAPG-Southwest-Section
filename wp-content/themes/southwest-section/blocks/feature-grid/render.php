@@ -93,14 +93,16 @@ $section_style = !empty($bg_color) ? 'style="background-color: ' . esc_attr($bg_
                                     </div>
                                 <?php endif; ?>
                                 <?php if (!empty($card['link']['url'])): ?>
-                                    <a class="btn btn-secondary w-fit mt-auto" href="<?php echo esc_url($card['link']['url']); ?>"
-                                        target="<?php echo esc_attr(!empty($card['link']['target']) ? $card['link']['target'] : '_self'); ?>"
-                                        <?php echo (($card['link']['target'] ?? '') === '_blank') ? 'rel="noopener noreferrer"' : ''; ?>>
-                                        <?php echo esc_html($card['link']['title'] ?? ''); ?>
-                                        <?php if (!empty($card['link_icon'])): ?>
-                                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                                        <?php endif; ?>
-                                    </a>
+                                    <div class="mt-3">
+                                        <a class="btn btn-secondary w-fit mt-auto" href="<?php echo esc_url($card['link']['url']); ?>"
+                                            target="<?php echo esc_attr(!empty($card['link']['target']) ? $card['link']['target'] : '_self'); ?>"
+                                            <?php echo (($card['link']['target'] ?? '') === '_blank') ? 'rel="noopener noreferrer"' : ''; ?>>
+                                            <?php echo esc_html($card['link']['title'] ?? ''); ?>
+                                            <?php if (!empty($card['link_icon'])): ?>
+                                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                            <?php endif; ?>
+                                        </a>
+                                    </div>
                                 <?php endif; ?>
                             </div>
                         <?php endforeach; ?>
