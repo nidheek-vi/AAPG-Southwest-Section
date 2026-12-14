@@ -63,7 +63,7 @@ if (!empty($styles)) {
                         <?php if ($full_banner): ?>
                             <h1 class="text-shadow mb-5 lg:mb-10 main-title"><?php echo esc_html($title); ?></h1>
                         <?php else: ?>
-                            <h2 class="mb-5 lg:mb-10 sub-title"><?php echo esc_html($title); ?></h2>
+                            <h2 class="mb-5 lg:mb-10 event-title"><?php echo esc_html($title); ?></h2>
                         <?php endif; ?>
                     <?php endif; ?>
                     <?php if ($description): ?>

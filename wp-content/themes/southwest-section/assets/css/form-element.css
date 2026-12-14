@@ -43,3 +43,8 @@
 .member-societies .shrink-0-fix { flex-shrink: 0; }
 
 .member-societies .ms-avatar { background: linear-gradient(135deg, var(--color-yellow-600), #0b1a4a); flex-shrink: 0; }
+
+.gform-theme--foundation form .gform_fields{
+  row-gap: 20px;
+}
+.gform-theme--foundation .gform_heading{display: none;}
