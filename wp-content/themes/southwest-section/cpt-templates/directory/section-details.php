@@ -12,7 +12,7 @@ $has_main = $d['tagline'] || $d['desc'] || $d['logo'];
             <img class="max-h-32 w-auto object-contain mb-6" src="<?php echo esc_url($d['logo']); ?>" alt="<?php echo esc_attr($d['title']); ?>">
           <?php endif; ?>
           <?php if ($d['tagline']): ?>
-            <h4 class="mt-0 mb-3 text-lg lg:text-xl xl:text-2xl"><?php echo esc_html($d['tagline']); ?></h4>
+            <h4 class="mt-0 mb-3 lg:text-lg"><?php echo esc_html($d['tagline']); ?></h4>
           <?php endif; ?>
           <?php if ($d['desc']): ?>
             <div class="md:text-lg text-gray-900 directory-description"><?php echo wp_kses_post($d['desc']); ?></div>
