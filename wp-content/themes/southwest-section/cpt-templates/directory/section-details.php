@@ -82,6 +82,11 @@ $has_main = $d['tagline'] || $d['desc'] || $d['logo'];
             <?php endforeach; ?>
           </div>
         <?php endif; ?>
+        <div class="mt-5 flex justify-end">
+          <a href="<?php echo esc_url(home_url('/directories/')); ?>" class="flex items-center gap-1.5 text-yellow-600 w-fit font-semibold">
+            View all directories<i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
       </div>
     <?php endif; ?>
   </div>
