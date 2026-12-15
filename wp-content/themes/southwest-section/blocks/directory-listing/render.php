@@ -28,8 +28,10 @@ $query = new WP_Query([
                     $logo    = get_the_post_thumbnail_url(get_the_ID(), 'medium');
                     $pid     = get_the_ID(); // explicit ID: inside an ACF block get_field() defaults to the block's data
                     $excerpt = get_field('dir_tagline', $pid) ?: wp_strip_all_tags((string) get_field('dir_description', $pid));
-                    $city    = get_field('dir_city', $pid);
-                    $state   = get_field('dir_state', $pid);
+                    $contacts = get_field('dir_contacts', $pid);
+                    $first    = (is_array($contacts) && !empty($contacts[0]) && is_array($contacts[0])) ? $contacts[0] : [];
+                    $city     = $first['city'] ?? '';
+                    $state    = $first['state'] ?? '';
                     ?>
                     <a class="bg-white rounded-xl border border-gray-200 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col no-underline text-gray-800 max-w-lg mx-auto w-full" href="<?php the_permalink(); ?>">
                         <div class="h-40 bg-gray-50 flex items-center justify-center p-4">
