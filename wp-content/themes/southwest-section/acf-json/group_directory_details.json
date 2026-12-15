@@ -44,6 +44,48 @@
             "delay": 0
         },
         {
+            "key": "field_dir_contact_kicker",
+            "label": "Contact Kicker",
+            "name": "dir_contact_kicker",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Contact",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_dir_contact_title",
+            "label": "Contact Title",
+            "name": "dir_contact_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Get in touch",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_dir_contact_person",
             "label": "Contact Person",
             "name": "dir_contact_person",
@@ -53,7 +95,7 @@
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "",
+                "width": "33",
                 "class": "",
                 "id": ""
             },
@@ -171,7 +213,7 @@
         },
         {
             "key": "field_dir_phone",
-            "label": "Phone",
+            "label": "Phone 1",
             "name": "dir_phone",
             "aria-label": "",
             "type": "text",
@@ -221,7 +263,7 @@
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "50",
+                "width": "33",
                 "class": "",
                 "id": ""
             },
@@ -241,13 +283,31 @@
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "50",
+                "width": "33",
                 "class": "",
                 "id": ""
             },
             "default_value": "",
             "allow_in_bindings": 0,
-            "placeholder": "https:\/\/"
+            "placeholder": "https://"
+        },
+        {
+            "key": "field_dir_linkedin",
+            "label": "LinkedIn",
+            "name": "dir_linkedin",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "placeholder": "https://www.linkedin.com/company/..."
         }
     ],
     "location": [
@@ -271,5 +331,5 @@
     "display_title": "",
     "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1797317751
+    "modified": 1797325562
 }

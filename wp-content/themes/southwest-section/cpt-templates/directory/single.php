@@ -22,6 +22,9 @@ if (have_posts()):
       'phone2'   => get_field('dir_phone_2'),
       'email'    => get_field('dir_email'),
       'website'  => get_field('dir_website'),
+      'linkedin' => get_field('dir_linkedin'),
+      'c_kicker' => get_field('dir_contact_kicker') ?: 'Contact',
+      'c_title'  => get_field('dir_contact_title') ?: 'Get in touch',
     ];
     $terms = get_the_terms(get_the_ID(), AAPG_TAX_DIRECTORY_CATEGORY);
     $d['category'] = $d['subcategory'] = null;
@@ -33,6 +36,5 @@ if (have_posts()):
 
     include 'section-hero.php';
     include 'section-details.php';
-    include 'section-back.php';
   endwhile;
 endif;

@@ -1,6 +1,6 @@
 <?php
 $place = trim($d['city'] . ($d['city'] && $d['state'] ? ', ' : '') . $d['state'] . ' ' . $d['zip']);
-$has_contact = $d['person'] || $d['street'] || $place || $d['country'] || $d['phone'] || $d['phone2'] || $d['email'] || $d['website'];
+$has_contact = $d['person'] || $d['street'] || $place || $d['country'] || $d['phone'] || $d['phone2'] || $d['email'] || $d['website'] || $d['linkedin'];
 $has_main = $d['tagline'] || $d['desc'] || $d['logo'];
 ?>
 <section class="section directory-details">
@@ -21,31 +21,61 @@ $has_main = $d['tagline'] || $d['desc'] || $d['logo'];
       <?php endif; ?>
 
       <?php if ($has_contact): ?>
-        <aside class="<?php echo $has_main ? '' : 'lg:col-span-3 max-w-xl'; ?>">
-          <div class="bg-white border border-gray-200 rounded-2xl shadow-sm p-6 space-y-4">
-            <h4 class="text-xl font-semibold text-blue-900 mb-4">Contact</h4>
-            <?php if ($d['person']): ?>
-              <div><i class="fa-solid fa-user text-blue-700 mr-3" aria-hidden="true"></i><?php echo esc_html($d['person']); ?></div>
-            <?php endif; ?>
-            <?php if ($d['street'] || $place || $d['country']): ?>
-              <div class="flex gap-3">
-                <i class="fa-solid fa-location-dot text-blue-700 mt-1" aria-hidden="true"></i>
-                <address class="not-italic">
-                  <?php if ($d['street']): ?><?php echo esc_html($d['street']); ?><br><?php endif; ?>
-                  <?php if ($place): ?><?php echo esc_html($place); ?><br><?php endif; ?>
-                  <?php echo esc_html($d['country']); ?>
-                </address>
-              </div>
-            <?php endif; ?>
-            <?php foreach ([$d['phone'], $d['phone2']] as $ph): if (!$ph) continue; ?>
-              <div><i class="fa-solid fa-phone text-blue-700 mr-3" aria-hidden="true"></i><a href="tel:<?php echo esc_attr(preg_replace('/[^0-9+]/', '', $ph)); ?>"><?php echo esc_html($ph); ?></a></div>
-            <?php endforeach; ?>
-            <?php if ($d['email']): ?>
-              <div><i class="fa-solid fa-envelope text-blue-700 mr-3" aria-hidden="true"></i><a href="mailto:<?php echo esc_attr($d['email']); ?>"><?php echo esc_html($d['email']); ?></a></div>
-            <?php endif; ?>
-            <?php if ($d['website']): ?>
-              <div><i class="fa-solid fa-globe text-blue-700 mr-3" aria-hidden="true"></i><a href="<?php echo esc_url($d['website']); ?>" target="_blank" rel="noopener"><?php echo esc_html(preg_replace('#^https?://#', '', rtrim($d['website'], '/'))); ?></a></div>
-            <?php endif; ?>
+        <aside class="self-start lg:sticky <?php echo $has_main ? '' : 'lg:col-span-3 max-w-xl'; ?>" style="top:7rem;">
+          <div class="bg-white rounded-lg shadow-lg overflow-hidden border border-gray-100">
+            <div class="bg-blue-600 text-white px-6 py-5">
+              <div class="kicker mb-1"><?php echo esc_html($d['c_kicker']); ?></div>
+              <h4 class="text-xl lg:text-2xl font-semibold text-white m-0"><?php echo esc_html($d['c_title']); ?></h4>
+            </div>
+            <?php
+            $rows = [];
+            if ($d['person']) {
+              $rows[] = ['fa-user', 'Contact Person', esc_html($d['person'])];
+            }
+            if ($d['street'] || $place || $d['country']) {
+              $addr = [];
+              foreach ([$d['street'], $place, $d['country']] as $line) {
+                if ($line) { $addr[] = esc_html($line); }
+              }
+              $rows[] = ['fa-location-dot', 'Address', implode(', ', $addr)];
+            }
+            $phones = [];
+            foreach ([$d['phone'], $d['phone2']] as $ph) {
+              if ($ph) {
+                $phones[] = '<a class="hover:text-black transition-all text-yellow-900" href="tel:' . esc_attr(preg_replace('/[^0-9+]/', '', $ph)) . '">' . esc_html($ph) . '</a>';
+              }
+            }
+            if ($phones) {
+              $rows[] = ['fa-phone', 'Phone', implode(' / ', $phones)];
+            }
+            if ($d['email']) {
+              $rows[] = ['fa-envelope', 'Email', '<a class="hover:text-black transition-all text-yellow-900 break-all" href="mailto:' . esc_attr($d['email']) . '">' . esc_html($d['email']) . '</a>'];
+            }
+            if ($d['website']) {
+              $rows[] = ['fa-globe', 'Website', '<a class="hover:text-black transition-all text-yellow-900 break-all" href="' . esc_url($d['website']) . '" target="_blank" rel="noopener">' . esc_html(preg_replace('#^https?://#', '', rtrim($d['website'], '/'))) . '</a>'];
+            }
+            if ($d['linkedin']) {
+              $rows[] = ['fa-brands fa-linkedin-in', 'LinkedIn', '<a class="hover:text-black transition-all text-yellow-900" href="' . esc_url($d['linkedin']) . '" target="_blank" rel="noopener">LinkedIn profile</a>'];
+            }
+            ?>
+            <div class="p-6 space-y-5">
+              <?php foreach ($rows as $r): ?>
+                <div class="flex gap-4 items-start">
+                  <span class="shrink-0 w-10 h-10 rounded-lg bg-yellow-50 text-yellow-900 flex items-center justify-center">
+                    <i class="<?php echo esc_attr(strpos($r[0], 'fa-brands') === 0 ? $r[0] : 'fa-solid ' . $r[0]); ?>" aria-hidden="true"></i>
+                  </span>
+                  <div>
+                    <div class="text-xs font-semibold uppercase tracking-wide text-gray-600"><?php echo esc_html($r[1]); ?></div>
+                    <div class=""><?php echo wp_kses_post($r[2]); ?></div>
+                  </div>
+                </div>
+              <?php endforeach; ?>
+            </div>
+          </div>
+          <div class="mt-5 flex justify-end">
+            <a href="<?php echo esc_url(home_url('/directories/')); ?>" class="flex items-center gap-1.5 text-yellow-600 w-fit font-semibold">
+              View all directories<i class="fa-solid fa-arrow-right"></i>
+            </a>
           </div>
         </aside>
       <?php endif; ?>
